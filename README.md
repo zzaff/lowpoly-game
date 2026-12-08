@@ -1,5 +1,7 @@
 # 低模游戏馆 · Lowpoly Arcade
 
+在线游玩：<https://zzaff.github.io/lowpoly-game/>
+
 一个可以持续加入新游戏的静态 low-poly 小游戏门户。
 
 ![门户首页](docs/site-home.png)
