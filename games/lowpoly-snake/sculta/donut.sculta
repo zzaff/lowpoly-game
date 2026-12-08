@@ -1,0 +1,31 @@
+dough = torus(0.28, 0.12)
+  | move(0, 0, 0.12)
+  | decimate(0.10)
+  | flat()
+  | mat("Dough", color=(0.80, 0.55, 0.30), roughness=0.82)
+
+icing = torus(0.28, 0.115)
+  | move(0, 0, 0.18)
+  | decimate(0.10)
+  | flat()
+  | mat("Icing", color=(0.95, 0.42, 0.62), roughness=0.5)
+
+sprinkle_1 = box(0.035, 0.10, 0.025)
+  | rot(0, 0, 30)
+  | move(0.10, 0.23, 0.285)
+  | mat("SprinkleA", color=(1.0, 0.90, 0.30), roughness=0.5)
+
+sprinkle_2 = box(0.032, 0.09, 0.025)
+  | rot(0, 0, -40)
+  | move(-0.19, 0.15, 0.285)
+  | mat("SprinkleB", color=(0.30, 0.85, 0.90), roughness=0.5)
+
+sprinkle_3 = box(0.03, 0.08, 0.024)
+  | rot(0, 0, 80)
+  | move(-0.05, -0.23, 0.285)
+  | mat("SprinkleC", color=(0.98, 0.98, 0.95), roughness=0.5)
+
+sprinkle_4 = box(0.032, 0.09, 0.025)
+  | rot(0, 0, 10)
+  | move(0.21, -0.13, 0.285)
+  | mat("SprinkleD", color=(0.55, 0.95, 0.45), roughness=0.5)

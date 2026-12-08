@@ -1,0 +1,28 @@
+bush_main = sphere(0.42)
+  | scale(1.15, 1.0, 0.85)
+  | move(0, 0, 0.36)
+  | decimate(0.08)
+  | flat()
+  | mat("Bush", color=(0.24, 0.58, 0.32), roughness=0.9)
+
+bush_l = sphere(0.30)
+  | scale(1.05, 0.95, 0.85)
+  | move(-0.34, 0.06, 0.26)
+  | decimate(0.08)
+  | flat()
+  | mat("Bush", color=(0.28, 0.64, 0.34), roughness=0.9)
+
+bush_r = sphere(0.32)
+  | scale(1.0, 1.05, 0.85)
+  | move(0.35, -0.05, 0.27)
+  | decimate(0.08)
+  | flat()
+  | mat("Bush", color=(0.22, 0.55, 0.30), roughness=0.9)
+
+berry_1 = sphere(0.045)
+  | move(0.18, -0.32, 0.42)
+  | mat("BushBerry", color=(0.92, 0.30, 0.32), roughness=0.6)
+
+berry_2 = sphere(0.04)
+  | move(-0.22, -0.28, 0.38)
+  | mat("BushBerry", color=(0.92, 0.30, 0.32), roughness=0.6)

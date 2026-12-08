@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>低模游戏馆 — 原创 low-poly 小游戏</title>
+  <meta name="description" content="一个可以不断加入新游戏的 low-poly 小游戏馆。打开即玩，无需下载。">
+  <meta name="theme-color" content="#fff8e8">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317343a'/><path d='M32 10 51 24 45 47 19 47 13 24Z' fill='%23ff7563'/><path d='M32 10 41 32 32 47 23 32Z' fill='%23ffcf4a'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <div class="page-texture" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="低模游戏馆首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M24 4 43 17 36 40 12 40 5 17Z" fill="#ff7563"/>
+          <path d="M24 4 31 18 24 40 17 18Z" fill="#ffcf4a"/>
+          <path d="M24 18 36 40 24 33 12 40Z" fill="#17343a" opacity=".16"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <b>低模游戏馆</b>
+        <small>LOWPOLY ARCADE</small>
+      </span>
+    </a>
+
+    <nav class="nav" id="site-nav">
+      <a href="./index.html" class="active">首页</a>
+      <a href="#games">全部游戏</a>
+      <a href="./about.html">关于</a>
+      <a href="https://github.com/zzaff/lowpoly-game" target="_blank" rel="noopener">GitHub <span class="ext">↗</span></a>
+    </nav>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="打开菜单" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> ORIGINAL LOW-POLY GAMES</div>
+        <h1>小游戏，<br><em>大世界。</em></h1>
+        <p class="hero-lede">一个可以不断长大的 low-poly 游戏馆。打开即玩，无需下载，没有弹窗。每一款都是原创小世界。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#games">开始探索 <span>→</span></a>
+          <a class="btn btn-ghost" href="./about.html">这个站点</a>
+        </div>
+        <div class="hero-metrics">
+          <div><b id="stat-games">1</b><span>款游戏</span></div>
+          <div><b>3</b><span>种模式</span></div>
+          <div><b>22</b><span>款皮肤</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-sun" aria-hidden="true"></div>
+        <div class="hero-hill hero-hill-a" aria-hidden="true"></div>
+        <div class="hero-hill hero-hill-b" aria-hidden="true"></div>
+        <div id="hero-feature" class="hero-feature-wrap">
+          <div class="hero-feature-skeleton">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shelf" id="recent-section" hidden>
+      <div class="section-head compact">
+        <div>
+          <div class="eyebrow">CONTINUE PLAYING</div>
+          <h2>最近玩过</h2>
+        </div>
+        <button class="link-btn" id="clear-recent" type="button">清除记录</button>
+      </div>
+      <div class="shelf-row" id="recent-row"></div>
+    </section>
+
+    <section class="shelf" id="favorites-section" hidden>
+      <div class="section-head compact">
+        <div>
+          <div class="eyebrow">YOUR COLLECTION</div>
+          <h2>我的收藏</h2>
+        </div>
+      </div>
+      <div class="shelf-row" id="favorites-row"></div>
+    </section>
+
+    <section class="library" id="games">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">THE LIBRARY</div>
+          <h2>全部游戏</h2>
+          <p>每一款都可以直接在浏览器里玩。</p>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="search-input" type="search" placeholder="搜索游戏 / 标签" autocomplete="off">
+        </label>
+      </div>
+
+      <div class="filter-row">
+        <div class="chips" id="filter-chips"></div>
+        <span class="result-count" id="game-count">1 款游戏</span>
+      </div>
+
+      <div class="game-grid" id="game-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <div class="empty-mark">?</div>
+        <h3>没有找到游戏</h3>
+        <p>换一个关键词，或者清空筛选。</p>
+        <button class="btn btn-ghost" id="reset-search" type="button">重置筛选</button>
+      </div>
+    </section>
+
+    <section class="about-strip">
+      <div class="about-copy">
+        <div class="eyebrow">BUILT TO GROW</div>
+        <h2>一个可以不断长大的游戏馆</h2>
+        <p>这个站点从第一天就按“多款游戏”来搭。每款游戏是独立文件夹，首页、详情页、搜索、最近玩过和收藏都由一份清单自动生成。</p>
+        <a class="btn btn-ghost" href="./about.html#add-game">看看怎么加入下一款 <span>→</span></a>
+      </div>
+      <div class="about-points">
+        <div class="about-point"><span>01</span><b>独立游戏目录</b><p>每个游戏自带资源，放进 <code>games/</code> 即可。</p></div>
+        <div class="about-point"><span>02</span><b>清单驱动</b><p>编辑 <code>data/games.json</code>，首页和详情页自动更新。</p></div>
+        <div class="about-point"><span>03</span><b>静态部署</b><p>没有后端，GitHub Pages 就能直接托管。</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="brand-mark small" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none"><path d="M24 4 43 17 36 40 12 40 5 17Z" fill="#ff7563"/><path d="M24 4 31 18 24 40 17 18Z" fill="#ffcf4a"/></svg>
+      </span>
+      <span><b>低模游戏馆</b><small>LOWPOLY ARCADE</small></span>
+    </div>
+    <p>原创低模小游戏 · 模型由 Sculpta 生成 · 引擎 three.js</p>
+    <div class="footer-links">
+      <a href="./about.html">关于</a>
+      <a href="./about.html#add-game">加入游戏</a>
+      <a href="https://github.com/zzaff/lowpoly-game" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Lowpoly Arcade</span>
+      <span>无需登录 · 无需下载</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">这个网站需要开启 JavaScript 才能显示游戏库。</div>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+apple = sphere(0.28)
+  | scale(1.0, 0.96, 0.90)
+  | move(0, 0, 0.27)
+  | decimate(0.12)
+  | flat()
+  | mat("AppleSkin", color=(0.86, 0.15, 0.12), roughness=0.62)
+
+stem = cyl(0.022, 0.16, 6)
+  | move(0, 0, 0.52)
+  | mat("Stem", color=(0.36, 0.22, 0.10), roughness=0.9)
+
+leaf = sphere(0.07)
+  | scale(1.7, 0.8, 0.22)
+  | rot(0, 0, 35)
+  | move(0.11, 0, 0.56)
+  | decimate(0.10)
+  | flat()
+  | mat("Leaf", color=(0.28, 0.72, 0.25), roughness=0.8)

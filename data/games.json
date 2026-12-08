@@ -1,0 +1,52 @@
+{
+  "site": {
+    "name": "低模游戏馆",
+    "english": "LOWPOLY ARCADE",
+    "tagline": "小游戏，大世界。",
+    "description": "一个可以不断加入新游戏的 low-poly 小游戏馆。打开即玩，无需下载。",
+    "github": "https://github.com/zzaff/lowpoly-game",
+    "year": 2026
+  },
+  "games": [
+    {
+      "id": "lowpoly-snake",
+      "title": "低模贪吃蛇",
+      "subtitle": "无尽 / 大逃杀 / 竞技场",
+      "description": "三种模式、连续挑战、100 人生存、22 款皮肤和 8 种背景。",
+      "longDescription": "一款用 three.js 和 Sculpta 低模做的贪吃蛇竞技场。在无尽模式里把重量养到最大，在大逃杀里活到最后，或者在红色边界的 6 人竞技场里抢下第一名。吃食物、捡金币、完成挑战、升级、解锁皮肤，再去实验室换一身新颜色。",
+      "category": "竞技 / 街机",
+      "tags": ["贪吃蛇", "大逃杀", "竞技场", "3D", "低模", "单机"],
+      "cover": "assets/covers/lowpoly-snake-cover.png",
+      "hero": "assets/covers/lowpoly-snake-cover.png",
+      "url": "games/lowpoly-snake/index.html",
+      "featured": true,
+      "status": "playable",
+      "statusLabel": "已上线",
+      "accent": "#ff7563",
+      "highlight": "3 种模式 · 22 款皮肤 · 8 种背景",
+      "players": "单人 + 本地 AI",
+      "engine": "three.js",
+      "models": "Sculpta",
+      "added": "2026-12-08",
+      "version": "1.0",
+      "controls": [
+        { "label": "转向", "desktop": "鼠标 / WASD / 方向键", "mobile": "拖动屏幕" },
+        { "label": "加速", "desktop": "按住左键 / 空格", "mobile": "按住加速按钮" },
+        { "label": "暂停", "desktop": "Esc / P", "mobile": "右上角暂停按钮" }
+      ],
+      "features": [
+        "无尽 / 大逃杀 / 竞技场三种模式",
+        "连续挑战：爬行、重量、生存、击倒、金币、加成、排名",
+        "100 人大逃杀（可见 AI + 后台淘汰模拟）",
+        "6 人竞技场与红色边界",
+        "22 款皮肤、8 种背景、金币/宝石/等级",
+        "每日礼物、免费金币、幸运轮盘、商店、复活"
+      ],
+      "screenshots": [
+        "assets/covers/lowpoly-snake-modes.png",
+        "assets/covers/lowpoly-snake-battle.png",
+        "assets/covers/lowpoly-snake-arena.png"
+      ]
+    }
+  ]
+}

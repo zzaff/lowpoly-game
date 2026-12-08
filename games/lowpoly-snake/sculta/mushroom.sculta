@@ -1,0 +1,28 @@
+stem = cyl(0.065, 0.26, 6)
+  | move(0, 0, 0.13)
+  | mat("MushroomStem", color=(0.96, 0.90, 0.74), roughness=0.9)
+
+cap = revolve([(0, 0.62), (0.10, 0.62), (0.30, 0.56), (0.34, 0.46), (0.26, 0.34), (0.12, 0.29), (0, 0.28)], 10)
+  | flat()
+  | mat("MushroomCap", color=(0.88, 0.22, 0.18), roughness=0.8)
+
+dot_1 = sphere(0.045)
+  | scale(1, 1, 0.45)
+  | move(0.14, 0.07, 0.60)
+  | decimate(0.10)
+  | flat()
+  | mat("Dot", color=(1.0, 0.96, 0.86), roughness=0.8)
+
+dot_2 = sphere(0.035)
+  | scale(1, 1, 0.45)
+  | move(-0.12, 0.10, 0.595)
+  | decimate(0.10)
+  | flat()
+  | mat("Dot", color=(1.0, 0.96, 0.86), roughness=0.8)
+
+dot_3 = sphere(0.032)
+  | scale(1, 1, 0.45)
+  | move(0.02, -0.16, 0.60)
+  | decimate(0.10)
+  | flat()
+  | mat("Dot", color=(1.0, 0.96, 0.86), roughness=0.8)

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关于 — 低模游戏馆</title>
+  <meta name="description" content="低模游戏馆是一个可以不断加入新游戏的静态小游戏门户。">
+  <meta name="theme-color" content="#fff8e8">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2317343a'/><path d='M32 10 51 24 45 47 19 47 13 24Z' fill='%23ff7563'/><path d='M32 10 41 32 32 47 23 32Z' fill='%23ffcf4a'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="about">
+  <div class="page-texture" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="低模游戏馆首页">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 4 43 17 36 40 12 40 5 17Z" fill="#ff7563"/><path d="M24 4 31 18 24 40 17 18Z" fill="#ffcf4a"/><path d="M24 18 36 40 24 33 12 40Z" fill="#17343a" opacity=".16"/></svg></span>
+      <span class="brand-copy"><b>低模游戏馆</b><small>LOWPOLY ARCADE</small></span>
+    </a>
+    <nav class="nav" id="site-nav">
+      <a href="./index.html">首页</a>
+      <a href="./index.html#games">全部游戏</a>
+      <a href="./about.html" class="active">关于</a>
+      <a href="https://github.com/zzaff/lowpoly-game" target="_blank" rel="noopener">GitHub <span class="ext">↗</span></a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+
+  <main class="about-page">
+    <section class="page-hero">
+      <div class="eyebrow">ABOUT LOWPOLY ARCADE</div>
+      <h1>一个慢慢长大的<br><em>低模游戏馆。</em></h1>
+      <p>这里不是一款游戏的落地页，而是一个可以持续加入新游戏的门户。第一款是《低模贪吃蛇》，接下来会有更多不同玩法的小世界。</p>
+      <div class="page-hero-actions">
+        <a class="btn btn-primary" href="./index.html#games">去玩游戏 <span>→</span></a>
+        <a class="btn btn-ghost" href="#add-game">加入下一款</a>
+      </div>
+    </section>
+
+    <section class="about-grid">
+      <article class="about-card big">
+        <span class="number">01</span>
+        <h2>为什么不是一个单游戏网站</h2>
+        <p>从结构上就按“游戏库”来设计：主页、详情页、搜索、筛选、最近玩过、收藏和推荐都由一份游戏清单驱动。新增游戏不需要改首页结构。</p>
+      </article>
+      <article class="about-card">
+        <span class="number">02</span>
+        <h2>每款游戏独立</h2>
+        <p>每个游戏都在自己的 <code>games/&lt;id&gt;/</code> 目录里，自带 HTML、JS、模型和资源，彼此互不影响。</p>
+      </article>
+      <article class="about-card">
+        <span class="number">03</span>
+        <h2>纯静态</h2>
+        <p>没有后端、没有数据库、没有构建步骤。GitHub Pages 或任意静态服务器都能直接托管。</p>
+      </article>
+      <article class="about-card">
+        <span class="number">04</span>
+        <h2>内嵌游玩</h2>
+        <p>游戏详情页用 iframe 内嵌，保留网站导航；也可以一键全屏，或者新窗口打开。</p>
+      </article>
+    </section>
+
+    <section class="add-game" id="add-game">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">ADD A GAME</div>
+          <h2>怎么加入下一款游戏</h2>
+          <p>三步就能把一个独立小游戏接进游戏馆。</p>
+        </div>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <span class="step-num">1</span>
+          <h3>放进 games/</h3>
+          <p>把游戏做成一个自包含的静态目录，入口是 <code>index.html</code>。资源路径用相对路径，确保在 iframe 里也能加载。</p>
+          <pre><code>games/
+  lowpoly-snake/
+    index.html
+    style.css
+    src/
+    vendor/
+    assets/</code></pre>
+        </article>
+
+        <article class="step">
+          <span class="step-num">2</span>
+          <h3>写进清单</h3>
+          <p>在 <code>data/games.json</code> 里加一条记录。首页卡片、详情页、筛选和相关推荐会自动生成。</p>
+          <pre><code>{
+  "id": "your-game",
+  "title": "你的游戏",
+  "subtitle": "一句话副标题",
+  "description": "卡片上的短介绍",
+  "longDescription": "详情页介绍",
+  "category": "益智",
+  "tags": ["低模", "3D"],
+  "cover": "assets/covers/your-game.png",
+  "hero": "assets/covers/your-game-hero.png",
+  "url": "games/your-game/index.html",
+  "featured": false,
+  "status": "playable",
+  "statusLabel": "已上线",
+  "accent": "#1fb3a3",
+  "players": "单人",
+  "engine": "three.js",
+  "models": "Sculpta",
+  "version": "1.0",
+  "added": "2026-01-01",
+  "controls": [
+    { "label": "移动", "desktop": "WASD", "mobile": "拖动" }
+  ],
+  "features": ["特点一", "特点二"],
+  "screenshots": ["assets/covers/your-game-1.png"]
+}</code></pre>
+        </article>
+
+        <article class="step">
+          <span class="step-num">3</span>
+          <h3>补封面与截图</h3>
+          <p>把封面放到 <code>assets/covers/</code>，建议 16:9 或 16:10。清单里的 <code>cover</code>、<code>hero</code> 和 <code>screenshots</code> 都指向它们。</p>
+          <p>然后提交、推送，GitHub Pages 会自动更新。没有构建命令。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="tech-section">
+      <div class="tech-copy">
+        <div class="eyebrow">UNDER THE HOOD</div>
+        <h2>技术栈</h2>
+        <p>门户本身是原生 HTML / CSS / JavaScript，游戏目前使用 three.js，模型由 Sculpta 生成。没有框架锁定，也没有后端依赖。</p>
+      </div>
+      <div class="tech-pills">
+        <span>three.js</span>
+        <span>Sculpta</span>
+        <span>WebGL 2</span>
+        <span>Vanilla JS</span>
+        <span>GitHub Pages</span>
+        <span>localStorage</span>
+      </div>
+    </section>
+
+    <section class="roadmap">
+      <div class="section-head">
+        <div><div class="eyebrow">ROADMAP</div><h2>接下来</h2></div>
+      </div>
+      <div class="roadmap-grid">
+        <div class="roadmap-card"><span>NOW</span><b>第一款游戏上线</b><p>低模贪吃蛇 · 三种模式 · 皮肤与挑战系统</p></div>
+        <div class="roadmap-card"><span>NEXT</span><b>更多低模小游戏</b><p>益智、竞速、塔防、物理小玩具……</p></div>
+        <div class="roadmap-card"><span>LATER</span><b>更好的游戏库</b><p>标签页、收藏夹、每日推荐、在线排行榜。</p></div>
+      </div>
+    </section>
+
+    <section class="notice">
+      <div>
+        <div class="eyebrow">NOTICE</div>
+        <h2>关于原创与引用</h2>
+      </div>
+      <p>游戏馆里的游戏、模型和 UI 都是原创实现，不使用 Poki / Snake vs Worms 或其他商业游戏的原版模型、贴图、音频或代码。玩法结构会参考同类游戏，但素材是独立制作的。</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <span class="brand-mark small" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 4 43 17 36 40 12 40 5 17Z" fill="#ff7563"/><path d="M24 4 31 18 24 40 17 18Z" fill="#ffcf4a"/></svg></span>
+      <span><b>低模游戏馆</b><small>LOWPOLY ARCADE</small></span>
+    </div>
+    <p>原创低模小游戏 · 模型由 Sculpta 生成 · 引擎 three.js</p>
+    <div class="footer-links"><a href="./index.html">首页</a><a href="./index.html#games">游戏</a><a href="https://github.com/zzaff/lowpoly-game" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <div class="footer-bottom"><span>© <span id="year">2026</span> Lowpoly Arcade</span><span>无需登录 · 无需下载</span></div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

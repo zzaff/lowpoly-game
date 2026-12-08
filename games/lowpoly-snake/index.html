@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>低多边形贪吃蛇 — 无尽 / 大逃杀 / 竞技场</title>
+  <meta name="description" content="一个用 three.js 做的低多边形贪吃蛇竞技场。三种模式、挑战任务、金币、皮肤、商店和转盘。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23ff6b5e'/><path d='M14 40c0-12 8-20 20-20 7 0 12 4 12 10 0 5-4 8-9 8-4 0-7-2-7-5 0-2 1-3 3-3' fill='none' stroke='%23fff7e6' stroke-width='6' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game" aria-hidden="true"></div>
+  <div id="edge-vignette"></div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-left">
+        <div class="brand-pill">
+          <span class="brand-mark"></span>
+          <span class="brand-name">低模<br><b>贪吃蛇</b></span>
+        </div>
+        <div class="hud-wallet panel">
+          <span class="hud-level" id="hud-level">1</span>
+          <span class="coin-icon"></span><b id="hud-coins">0</b>
+          <span class="gem-icon"></span><b id="hud-gems">0</b>
+        </div>
+        <div class="leaderboard panel">
+          <div class="leaderboard-title"><span class="trophy"></span> 排行榜</div>
+          <ol id="leaderboard-list"></ol>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="weight-panel panel">
+          <div class="weight-main">
+            <span class="label">重量</span>
+            <span id="weight-value" class="value">0</span>
+          </div>
+          <div class="weight-sub">
+            <span class="label">长度</span>
+            <span id="length-value" class="value small">0</span>
+          </div>
+        </div>
+
+        <div id="challenge-banner" class="challenge-banner panel hidden">
+          <div id="challenge-icon" class="challenge-icon">★</div>
+          <div class="challenge-body">
+            <div class="challenge-head">
+              <span id="challenge-label">挑战</span>
+              <span id="challenge-time" class="challenge-time">5:00</span>
+            </div>
+            <div class="challenge-track"><div id="challenge-fill"></div></div>
+            <div id="challenge-progress" class="challenge-progress">0 / 0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="minimap-panel panel">
+          <canvas id="minimap" width="360" height="360"></canvas>
+        </div>
+        <div id="mode-stats" class="mode-stats panel">
+          <div class="mode-stat"><span>模式</span><b id="mode-name">无尽</b></div>
+          <div class="mode-stat"><span id="stat-a-label">在线</span><b id="stat-a-value">120</b></div>
+          <div class="mode-stat"><span id="stat-b-label">时间</span><b id="stat-b-value">0:00</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="boost-panel panel">
+        <div class="boost-track"><div id="boost-fill"></div></div>
+        <span class="boost-label">加速</span>
+      </div>
+      <div class="hud-buttons">
+        <button id="sound-btn" class="icon-btn" title="音效">♪</button>
+        <button id="pause-btn" class="icon-btn" title="暂停">Ⅱ</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <div id="loading" class="overlay">
+    <div class="loading-card">
+      <div class="loading-logo"><span></span></div>
+      <div class="loading-title">正在唤醒花园…</div>
+      <div class="loading-track"><div id="loading-fill"></div></div>
+      <div id="loading-status" class="loading-status">0%</div>
+    </div>
+  </div>
+
+  <div id="menu" class="overlay hidden">
+    <div class="menu-card">
+      <div class="profile-strip">
+        <div class="level-badge">
+          <span class="level-num" id="level-num">1</span>
+          <div class="xp-wrap">
+            <div class="xp-track"><div id="xp-fill"></div></div>
+            <span id="xp-text">0 / 170</span>
+          </div>
+        </div>
+        <div class="currency"><span class="coin-icon"></span><b id="coin-count">0</b></div>
+        <div class="currency"><span class="gem-icon"></span><b id="gem-count">0</b></div>
+      </div>
+
+      <div class="menu-badge">THREE.JS 低模竞技场</div>
+      <h1 class="menu-title"><span>低多边形</span><b>贪吃蛇</b></h1>
+      <p class="menu-tagline">吃。长大。别打结。</p>
+      <p class="menu-hint">鼠标 / WASD 转向 · 左键 / 空格加速 · Esc 暂停</p>
+
+      <div class="skin-preview-row">
+        <span id="skin-swatch" class="skin-swatch"></span>
+        <span class="skin-label">当前皮肤：<b id="skin-name">珊瑚</b></span>
+        <button id="edit-btn" class="text-btn">编辑蛇</button>
+      </div>
+
+      <button id="play-btn" class="big-btn">开始游戏</button>
+      <div id="best-line" class="best-line">最高重量 —</div>
+
+      <div class="meta-row">
+        <button class="meta-btn" id="gift-btn"><span class="meta-ico">礼</span><b>礼物</b><small id="gift-badge">可领取</small></button>
+        <button class="meta-btn" id="freecoins-btn"><span class="meta-ico">币</span><b>免费金币</b><small id="freecoins-badge">可领取</small></button>
+        <button class="meta-btn" id="wheel-btn"><span class="meta-ico">轮</span><b>幸运轮盘</b><small id="wheel-badge">可转动</small></button>
+        <button class="meta-btn" id="shop-btn"><span class="meta-ico">店</span><b>商店</b><small>皮肤 / 背景</small></button>
+        <button class="meta-btn" id="lab-btn"><span class="meta-ico">实</span><b>实验室</b><small>22 款皮肤</small></button>
+        <button class="meta-btn" id="background-btn"><span class="meta-ico">景</span><b>背景</b><small>8 种场景</small></button>
+      </div>
+
+      <div class="menu-foot">
+        <button id="menu-sound-btn" class="text-btn">音效：开</button>
+        <button id="settings-btn" class="text-btn">设置</button>
+        <span>模型：Sculpta · 引擎：three.js</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="modes" class="overlay hidden">
+    <div class="modes-card">
+      <div class="modes-head">
+        <h2>选择模式</h2>
+        <button id="modes-close" class="modal-close">×</button>
+      </div>
+      <div class="mode-grid">
+        <button class="mode-card mode-infinity" data-mode="infinity">
+          <div class="mode-art"><span>∞</span></div>
+          <h3>无尽模式</h3>
+          <p>把蛇的重量养到最大</p>
+          <small>自由生长 · 连续挑战</small>
+          <span class="mode-play">开始</span>
+        </button>
+        <button class="mode-card mode-battle" data-mode="battle">
+          <div class="mode-art"><span>100</span></div>
+          <h3>大逃杀</h3>
+          <p>100 条蛇，只有 1 条能活下来</p>
+          <small>活到最后 · 名次结算</small>
+          <span class="mode-play">开始</span>
+        </button>
+        <button class="mode-card mode-arena" data-mode="arena">
+          <div class="mode-art"><span>6</span></div>
+          <h3>竞技场</h3>
+          <p>与另外 5 条蛇在竞技场战斗</p>
+          <small>红色边界 · 6 人混战</small>
+          <span class="mode-play">开始</span>
+        </button>
+      </div>
+      <div class="modes-foot">当前挑战会在无尽 / 大逃杀中持续刷新</div>
+    </div>
+  </div>
+
+  <div id="modal" class="overlay hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modal-title">标题</h2>
+        <button id="modal-close" class="modal-close">×</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="pause" class="overlay hidden">
+    <div class="pause-card">
+      <h2>已暂停</h2>
+      <p>喘口气，水果又不会跑。</p>
+      <button id="resume-btn" class="big-btn">继续游戏</button>
+      <button id="pause-menu-btn" class="text-btn">返回主菜单</button>
+    </div>
+  </div>
+
+  <div id="gameover" class="overlay hidden">
+    <div class="gameover-card">
+      <div id="victory-badge" class="victory-badge hidden">最后一条蛇</div>
+      <div id="new-best" class="new-best hidden">新纪录！</div>
+      <h2 id="result-title">结算</h2>
+      <p id="result-subtitle">花园里总会有意外。</p>
+
+      <div class="result-main">
+        <div class="rank-block">
+          <span class="label">排名</span>
+          <b id="final-rank">1</b>
+          <small id="final-rank-suffix">st</small>
+        </div>
+        <div class="result-stats">
+          <div><span class="label">最大重量</span><b id="final-max-weight">0</b></div>
+          <div><span class="label">击倒</span><b id="final-knockouts">0</b></div>
+          <div><span class="label">时长</span><b id="final-duration">0:00</b></div>
+        </div>
+      </div>
+
+      <div id="reward-row" class="reward-row">+0 金币 · +0 经验</div>
+      <button id="revive-btn" class="big-btn revive hidden">复活（50 金币）</button>
+      <button id="restart-btn" class="big-btn">再来一次</button>
+      <button id="change-mode-btn" class="big-btn secondary">更换模式</button>
+      <button id="gameover-menu-btn" class="text-btn">返回主菜单</button>
+    </div>
+  </div>
+
+  <button id="mobile-boost" class="hidden" aria-label="加速">加速</button>
+
+  <div id="error" class="overlay hidden">
+    <div class="pause-card">
+      <h2>出错了</h2>
+      <p id="error-message">花园加载失败。</p>
+      <button class="big-btn" onclick="location.reload()">重新加载</button>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
