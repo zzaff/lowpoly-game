@@ -6,10 +6,12 @@
 
 ![门户首页](docs/site-home.png)
 ![游戏详情页](docs/site-game.png)
+![弓箭骑士详情页](docs/site-archero.png)
 
-当前包含 **1 款游戏**：
+当前包含 **2 款游戏**：
 
 - **低模贪吃蛇** — 无尽 / 大逃杀 / 竞技场，22 款皮肤，8 种背景。
+- **弓箭骑士 Archero** — 站定射箭、逐房间清关、升级三选一、每章 Boss。
 
 仓库：<https://github.com/zzaff/lowpoly-game>
 
@@ -54,6 +56,7 @@ assets/
   covers/             封面和截图
 games/
   lowpoly-snake/      第一款游戏，完整自包含
+  archero/            第二款游戏，完整自包含
 docs/
   ADDING_A_GAME.md    详细接入说明
   site-*.png          站点截图

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>弓箭骑士 Archero — 低模复刻</title>
+  <meta name="description" content="站定射箭、走位躲避、逐房间推进、升级三选一。原创低模素材的 Archero 同款玩法复刻。">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2357b96a'/><path d='M14 12c14 4 24 16 27 34' fill='none' stroke='%23fff7e6' stroke-width='5' stroke-linecap='round'/><path d='M41 14l8 5-9 3' fill='%23ffcf4a'/></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+</head>
+<body>
+  <div id="game" aria-hidden="true"></div>
+  <div id="vignette"></div>
+  <div id="damage-layer"></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-left">
+        <div class="hero-badge">
+          <span class="hero-face">⌒</span>
+          <span class="lvl" id="hud-level">1</span>
+        </div>
+        <div class="bars">
+          <div class="hp-bar"><div id="hp-fill"></div><span id="hp-text">100 / 100</span></div>
+          <div class="xp-bar"><div id="xp-fill"></div><span id="xp-text">0 / 8</span></div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="stage-pill panel" id="stage-pill">第 1 章 · 第 1 关</div>
+        <div id="boss-bar" class="boss-bar hidden">
+          <span id="boss-name">史莱姆大王</span>
+          <div class="boss-track"><div id="boss-fill"></div></div>
+        </div>
+        <div class="room-dots" id="room-dots"></div>
+      </div>
+
+      <div class="hud-right">
+        <div class="wallet panel">
+          <span class="coin-icon coin"></span><b id="hud-coins">0</b>
+          <span class="gem-icon gem"></span><b id="hud-gems">0</b>
+        </div>
+        <button id="sound-btn" class="icon-btn" title="音效">♪</button>
+        <button id="pause-btn" class="icon-btn" title="暂停">Ⅱ</button>
+      </div>
+    </div>
+
+    <div id="enemy-count" class="enemy-count panel">敌人 0</div>
+    <div id="abilities-bar"></div>
+    <div id="announce" class="announce hidden"></div>
+    <div id="hint" class="hint panel">拖动摇杆移动 · 松手站定自动射箭</div>
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <div id="joystick" class="hidden"><div id="joystick-knob"></div></div>
+
+  <!-- MENU -->
+  <div id="menu" class="overlay hidden">
+    <div class="menu-top">
+      <div class="resource-pill"><span class="coin-icon coin"></span><b id="menu-coins">0</b><span class="plus">＋</span></div>
+      <div class="resource-pill"><span class="gem-icon gem"></span><b id="menu-gems">0</b></div>
+      <div class="resource-pill stage-res"><span>🏰</span><b id="menu-stage">第 1 章</b></div>
+    </div>
+
+    <div class="menu-center">
+      <div class="logo-badge">THREE.JS 低模动作</div>
+      <h1 class="logo">弓箭骑士<em>ARCHERO</em></h1>
+      <p class="tagline">移动躲避 · 站定射箭 · 逐间清房</p>
+
+      <button id="start-btn" class="big-btn start">开始冒险<span>▶</span></button>
+      <div id="best-line" class="best-line">最高抵达 第 1 章</div>
+
+      <div class="shop-row" id="shop-row">
+        <button class="shop-card" data-upgrade="atk">
+          <span class="shop-ico atk">⚔</span><b>攻击力</b><small id="up-atk-level">Lv.0</small>
+          <span class="cost"><i class="coin-icon coin sm"></i><em id="up-atk-cost">100</em></span>
+        </button>
+        <button class="shop-card" data-upgrade="hp">
+          <span class="shop-ico hp">♥</span><b>生命值</b><small id="up-hp-level">Lv.0</small>
+          <span class="cost"><i class="coin-icon coin sm"></i><em id="up-hp-cost">100</em></span>
+        </button>
+        <button class="shop-card" data-upgrade="spd">
+          <span class="shop-ico spd">➤</span><b>移动速度</b><small id="up-spd-level">Lv.0</small>
+          <span class="cost"><i class="coin-icon coin sm"></i><em id="up-spd-cost">100</em></span>
+        </button>
+      </div>
+
+      <div class="menu-links">
+        <button id="help-btn" class="text-btn">玩法说明</button>
+        <button id="menu-sound-btn" class="text-btn">音效：开</button>
+        <button id="reset-profile-btn" class="text-btn danger">重置存档</button>
+      </div>
+      <p class="menu-foot">WASD / 摇杆移动 · 站定自动瞄准射击 · 低模原创素材</p>
+    </div>
+
+    <div id="help-panel" class="help-panel hidden">
+      <h3>怎么玩</h3>
+      <ul>
+        <li><b>拖动 / WASD</b> 移动，<b>松手站定</b>才会自动射箭。</li>
+        <li>清理一间房里的所有敌人，走到上方大门进入下一关。</li>
+        <li>升级时三选一能力：多重箭、穿透、反弹、元素箭都可以叠加组合。</li>
+        <li>每章第 5 关是 Boss。倒下会回到本章开头重打，但金币和装备升级保留。</li>
+        <li>打碎花瓶有惊喜，红心回血，金币会自动飞向你。</li>
+      </ul>
+      <button id="help-close" class="big-btn small-btn">知道了</button>
+    </div>
+  </div>
+
+  <!-- LEVEL UP -->
+  <div id="levelup" class="overlay hidden">
+    <div class="levelup-card">
+      <div class="levelup-badge">LEVEL UP!</div>
+      <h2>选择一项能力</h2>
+      <p class="levelup-sub">这局冒险里永久生效，死亡后清空</p>
+      <div id="ability-choices" class="ability-grid"></div>
+      <p class="levelup-keys">按 1 / 2 / 3 选择</p>
+    </div>
+  </div>
+
+  <!-- PAUSE -->
+  <div id="pause" class="overlay hidden">
+    <div class="dialog-card">
+      <h2>已暂停</h2>
+      <div id="pause-abilities" class="pause-abilities"></div>
+      <button id="resume-btn" class="big-btn">继续战斗</button>
+      <button id="restart-run-btn" class="big-btn secondary">重开本章</button>
+      <button id="pause-menu-btn" class="text-btn">返回主菜单</button>
+    </div>
+  </div>
+
+  <!-- DEATH -->
+  <div id="death" class="overlay hidden">
+    <div class="dialog-card death-card">
+      <div class="death-skull">💀</div>
+      <h2 id="death-title">倒在了第 1 章</h2>
+      <p id="death-sub">没关系，回到本章开头再来一次。</p>
+      <div class="result-stats">
+        <div><span>到达</span><b id="result-room">1-1</b></div>
+        <div><span>等级</span><b id="result-level">1</b></div>
+        <div><span>击破</span><b id="result-kills">0</b></div>
+        <div><span>金币</span><b id="result-coins">0</b></div>
+      </div>
+      <button id="revive-btn" class="big-btn revive hidden">复活（20 宝石）</button>
+      <button id="death-restart-btn" class="big-btn">回到本章开头</button>
+      <button id="death-menu-btn" class="text-btn">返回主菜单</button>
+    </div>
+  </div>
+
+  <!-- STAGE CLEAR -->
+  <div id="clear" class="overlay hidden">
+    <div class="dialog-card clear-card">
+      <div class="clear-badge">CHAPTER CLEAR!</div>
+      <h2 id="clear-title">第 1 章完成！</h2>
+      <div class="result-stats">
+        <div><span>等级</span><b id="clear-level">1</b></div>
+        <div><span>击破</span><b id="clear-kills">0</b></div>
+        <div><span>金币</span><b id="clear-coins">0</b></div>
+        <div><span>宝石</span><b id="clear-gems">0</b></div>
+      </div>
+      <button id="next-stage-btn" class="big-btn">下一章 ▶</button>
+      <button id="clear-menu-btn" class="text-btn">在菜单休息</button>
+    </div>
+  </div>
+
+  <div id="loading" class="overlay">
+    <div class="loading-card">
+      <div class="loading-bow">🏹</div>
+      <div class="loading-title">正在搭弓…</div>
+      <div class="loading-track"><div id="loading-fill"></div></div>
+      <div id="loading-status" class="loading-status">0%</div>
+    </div>
+  </div>
+
+  <div id="error" class="overlay hidden">
+    <div class="dialog-card">
+      <h2>出错了</h2>
+      <p id="error-message">场景加载失败。</p>
+      <button class="big-btn" onclick="location.reload()">重新加载</button>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
