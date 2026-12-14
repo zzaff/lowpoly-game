@@ -2,6 +2,9 @@ import * as THREE from "three";
 import { ARENA_RADIUS } from "./config.js";
 import { rand } from "./utils.js";
 import { cloneAsset } from "./assets.js";
+import { createToonMaterial, smoothGeometry } from "./toon.js";
+
+const ORB_GEOMETRY = smoothGeometry(new THREE.IcosahedronGeometry(0.18, 0));
 
 export const FOOD_TYPES = {
   apple: {
@@ -414,14 +417,11 @@ export class FoodManager {
   }
 
   addOrb(x, z, color, value, scale = 1) {
-    const geometry = new THREE.IcosahedronGeometry(0.18, 0);
-    const material = new THREE.MeshStandardMaterial({
+    const geometry = ORB_GEOMETRY;
+    const material = createToonMaterial({
       color,
       emissive: color,
-      emissiveIntensity: 0.55,
-      roughness: 0.28,
-      metalness: 0.1,
-      flatShading: true
+      emissiveIntensity: 0.55
     });
     const node = new THREE.Mesh(geometry, material);
     node.castShadow = true;

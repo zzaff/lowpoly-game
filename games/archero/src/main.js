@@ -125,6 +125,34 @@ function cachedGeo(key, make) {
   if (!geoCache.has(key)) geoCache.set(key, make());
   return geoCache.get(key);
 }
+// 4-step toon gradient: smooth normals + stepped cel shading instead of flat facets
+const TOON_GRADIENT = (() => {
+  const data = new Uint8Array([110, 165, 215, 255]);
+  const tex = new THREE.DataTexture(data, 4, 1, THREE.RedFormat);
+  tex.minFilter = THREE.NearestFilter;
+  tex.magFilter = THREE.NearestFilter;
+  tex.generateMipmaps = false;
+  tex.needsUpdate = true;
+  return tex;
+})();
+const OUTLINE_MATERIAL = new THREE.MeshBasicMaterial({ color: 0x21392b, side: THREE.BackSide });
+function addOutlines(root, scale = 1.055) {
+  const meshes = [];
+  root.traverse((o) => { if (o.isMesh) meshes.push(o); });
+  for (const mesh of meshes) {
+    const geo = mesh.geometry;
+    if (!geo || !geo.boundingSphere) geo.computeBoundingSphere();
+    const r = geo.boundingSphere ? geo.boundingSphere.radius : 0;
+    if (r < 0.34) continue; // skip tiny parts (eyes, tips, gems)
+    if (mesh.material && mesh.material.isMeshBasicMaterial) continue;
+    const outline = new THREE.Mesh(geo, OUTLINE_MATERIAL);
+    outline.scale.setScalar(scale);
+    outline.castShadow = false;
+    outline.receiveShadow = false;
+    outline.raycast = () => {};
+    mesh.add(outline);
+  }
+}
 const boxGeo = (w, h, d) => cachedGeo(`b${w},${h},${d}`, () => new THREE.BoxGeometry(w, h, d));
 const sphGeo = (r, w = 10, h = 8) => cachedGeo(`s${r},${w},${h}`, () => new THREE.SphereGeometry(r, w, h));
 const coneGeo = (r, h, s = 8) => cachedGeo(`c${r},${h},${s}`, () => new THREE.ConeGeometry(r, h, s));
@@ -132,7 +160,7 @@ const cylGeo = (rt, rb, h, s = 10) => cachedGeo(`y${rt},${rb},${h},${s}`, () => 
 const icoGeo = (r) => cachedGeo(`i${r}`, () => new THREE.IcosahedronGeometry(r, 0));
 
 function mat(color, opts = {}) {
-  return new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.88, metalness: 0.02, ...opts });
+  return new THREE.MeshToonMaterial({ color, gradientMap: TOON_GRADIENT, ...opts });
 }
 function addMesh(parent, geo, color, x = 0, y = 0, z = 0, opts = {}) {
   const m = new THREE.Mesh(geo, opts.material || mat(color, opts.matOpts || {}));
@@ -350,6 +378,7 @@ function buildHero() {
   cone(nock, 0.07, 0.18, 0xb8c4cc, 0, 0, 0.78, { rx: Math.PI / 2 });
   box(nock, 0.16, 0.03, 0.14, 0xff7563, 0, 0, -0.10);
   parts.nock = nock;
+  addOutlines(g, 1.05);
 }
 buildHero();
 
@@ -489,6 +518,7 @@ function buildEnemyMesh(type) {
     inner.add(ring);
     parts.slamRing = ring;
   }
+  addOutlines(root, type === 'boss' ? 1.04 : 1.06);
   return { root, inner, parts };
 }
 
@@ -576,7 +606,7 @@ function buildRoom(stage, room, opts = {}) {
   // floor
   const tex = floorTexture(theme);
   tex.repeat.set(ROOM.hx, ROOM.hz + 0.5);
-  const floorMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95, metalness: 0 });
+  const floorMat = new THREE.MeshToonMaterial({ map: tex, gradientMap: TOON_GRADIENT });
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.hx * 2 + 1, ROOM.hz * 2 + 1), floorMat);
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = 0.001;

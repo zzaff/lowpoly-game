@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { createToonMaterial, smoothGeometry } from "./toon.js";
 
 export const MODEL_FILES = {
   head: "assets/models/snake-head.glb",
@@ -17,6 +18,19 @@ export const MODEL_FILES = {
   flower: "assets/models/flower.glb"
 };
 
+function toToonMaterial(material) {
+  if (!material || material.isMeshToonMaterial) return material;
+  const toon = createToonMaterial({
+    color: material.color ? material.color.clone() : new THREE.Color(0xffffff),
+    emissive: material.emissive ? material.emissive.clone() : new THREE.Color(0x000000),
+    emissiveIntensity: material.emissiveIntensity ?? 1,
+    transparent: Boolean(material.transparent),
+    opacity: material.opacity ?? 1
+  });
+  toon.name = material.name || "";
+  return toon;
+}
+
 function prepare(root, { castShadow = true, receiveShadow = true } = {}) {
   root.traverse((object) => {
     if (!object.isMesh) return;
@@ -24,11 +38,21 @@ function prepare(root, { castShadow = true, receiveShadow = true } = {}) {
     object.receiveShadow = receiveShadow;
     object.frustumCulled = true;
     const materials = Array.isArray(object.material) ? object.material : [object.material];
-    for (const material of materials) {
-      if (!material) continue;
+    const hasTexture = materials.some((m) => m && m.map);
+    // smooth normals: weld shared vertices and recompute averaged normals
+    if (object.geometry) {
+      object.geometry = smoothGeometry(object.geometry, { keepUV: hasTexture });
+    }
+    const converted = materials.map((material) => {
+      if (!material) return material;
       material.side = THREE.FrontSide;
       material.shadowSide = THREE.DoubleSide;
-    }
+      const toon = toToonMaterial(material);
+      toon.side = THREE.FrontSide;
+      toon.shadowSide = THREE.DoubleSide;
+      return toon;
+    });
+    object.material = Array.isArray(object.material) ? converted : converted[0];
   });
   return root;
 }

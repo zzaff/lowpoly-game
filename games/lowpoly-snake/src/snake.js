@@ -9,14 +9,10 @@ import {
   START_MASS
 } from "./config.js";
 import { angleLerp, clamp, rand } from "./utils.js";
+import { createToonMaterial, smoothGeometry, addOutlines } from "./toon.js";
 
-const BODY_GEOMETRY = new THREE.IcosahedronGeometry(1, 1);
-const BODY_MATERIAL = new THREE.MeshStandardMaterial({
-  color: 0xffffff,
-  roughness: 0.78,
-  metalness: 0.02,
-  flatShading: true
-});
+const BODY_GEOMETRY = smoothGeometry(new THREE.IcosahedronGeometry(1, 1));
+const BODY_MATERIAL = createToonMaterial({ color: 0xffffff });
 
 export class Snake {
   constructor({ scene, assets, name, color, isPlayer = false, mass = START_MASS, x = 0, z = 0, angle = 0 }) {
@@ -109,6 +105,7 @@ export class Snake {
       object.material = Array.isArray(object.material) ? cloned : cloned[0];
     });
     head.scale.setScalar(0.92);
+    if (this.isPlayer) addOutlines(head, 1.05);
     return head;
   }
 

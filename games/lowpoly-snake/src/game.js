@@ -179,7 +179,7 @@ export class Game {
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.05;
+    this.renderer.toneMappingExposure = 1.0;
     this.container.appendChild(this.renderer.domElement);
   }
 
@@ -193,13 +193,13 @@ export class Game {
   }
 
   setupLights() {
-    this.hemi = new THREE.HemisphereLight(0xe4f8ff, 0x6c8b5c, 0.95);
+    this.hemi = new THREE.HemisphereLight(0xe4f8ff, 0x6c8b5c, 0.65);
     this.scene.add(this.hemi);
 
-    this.ambient = new THREE.AmbientLight(0xffffff, 0.22);
+    this.ambient = new THREE.AmbientLight(0xffffff, 0.12);
     this.scene.add(this.ambient);
 
-    this.sun = new THREE.DirectionalLight(0xfff1cf, 2.45);
+    this.sun = new THREE.DirectionalLight(0xfff1cf, 1.9);
     this.sun.position.set(58, 92, 36);
     this.sun.castShadow = true;
     this.sun.shadow.mapSize.set(this.low ? 1024 : 2048, this.low ? 1024 : 2048);
@@ -213,7 +213,7 @@ export class Game {
     this.sun.shadow.normalBias = 0.035;
     this.scene.add(this.sun);
 
-    this.fill = new THREE.DirectionalLight(0xa6dcff, 0.55);
+    this.fill = new THREE.DirectionalLight(0xa6dcff, 0.45);
     this.fill.position.set(-50, 35, -60);
     this.scene.add(this.fill);
   }

@@ -2,15 +2,14 @@ import * as THREE from "three";
 import { ARENA_RADIUS } from "./config.js";
 import { RNG } from "./utils.js";
 import { cloneAsset } from "./assets.js";
+import { createToonMaterial, smoothGeometry } from "./toon.js";
 
 const _dummy = new THREE.Object3D();
 
 function makeCirclePatch(rng, color) {
   const geometry = new THREE.CircleGeometry(1, rng.int(5, 8));
-  const material = new THREE.MeshStandardMaterial({
+  const material = createToonMaterial({
     color,
-    roughness: 1,
-    metalness: 0,
     polygonOffset: true,
     polygonOffsetFactor: -1,
     polygonOffsetUnits: -1
@@ -59,7 +58,7 @@ export function buildWorld(scene, assets, { quality = "high" } = {}) {
 
   const ground = new THREE.Mesh(
     new THREE.CircleGeometry(158, 64),
-    new THREE.MeshStandardMaterial({ color: 0x78b36b, roughness: 1, metalness: 0 })
+    createToonMaterial({ color: 0x78b36b })
   );
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
@@ -67,7 +66,7 @@ export function buildWorld(scene, assets, { quality = "high" } = {}) {
 
   const arena = new THREE.Mesh(
     new THREE.CircleGeometry(ARENA_RADIUS + 5, 96),
-    new THREE.MeshStandardMaterial({ color: 0xe8d6a3, roughness: 1, metalness: 0 })
+    createToonMaterial({ color: 0xe8d6a3 })
   );
   arena.rotation.x = -Math.PI / 2;
   arena.position.y = 0.018;
@@ -89,7 +88,7 @@ export function buildWorld(scene, assets, { quality = "high" } = {}) {
 
   const boundary = new THREE.Mesh(
     new THREE.RingGeometry(ARENA_RADIUS - 0.4, ARENA_RADIUS + 2.2, 96),
-    new THREE.MeshStandardMaterial({ color: 0xc9ad73, roughness: 1, metalness: 0 })
+    createToonMaterial({ color: 0xc9ad73 })
   );
   boundary.rotation.x = -Math.PI / 2;
   boundary.position.y = 0.045;
@@ -98,12 +97,10 @@ export function buildWorld(scene, assets, { quality = "high" } = {}) {
 
   const boundaryGlow = new THREE.Mesh(
     new THREE.TorusGeometry(ARENA_RADIUS + 0.8, 0.32, 4, 128),
-    new THREE.MeshStandardMaterial({
+    createToonMaterial({
       color: 0x62d6c3,
       emissive: 0x1d8379,
-      emissiveIntensity: 1.8,
-      roughness: 0.35,
-      metalness: 0.05
+      emissiveIntensity: 1.8
     })
   );
   boundaryGlow.rotation.x = -Math.PI / 2;
@@ -137,7 +134,7 @@ export function buildWorld(scene, assets, { quality = "high" } = {}) {
 
   // Grass tufts, all in one instanced draw call.
   const tuftGeometry = new THREE.ConeGeometry(0.18, 0.55, 4);
-  const tuftMaterial = new THREE.MeshStandardMaterial({ color: 0x5c9d54, roughness: 1, flatShading: true });
+  const tuftMaterial = createToonMaterial({ color: 0x5c9d54 });
   const tuftCount = low ? 90 : 180;
   const tufts = new THREE.InstancedMesh(tuftGeometry, tuftMaterial, tuftCount);
   tufts.castShadow = false;
@@ -219,8 +216,8 @@ export function buildWorld(scene, assets, { quality = "high" } = {}) {
   }
 
   // Distant hills.
-  const hillMaterialA = new THREE.MeshStandardMaterial({ color: 0x87ad79, roughness: 1, flatShading: true });
-  const hillMaterialB = new THREE.MeshStandardMaterial({ color: 0x9bb98b, roughness: 1, flatShading: true });
+  const hillMaterialA = createToonMaterial({ color: 0x87ad79 });
+  const hillMaterialB = createToonMaterial({ color: 0x9bb98b });
   for (let i = 0; i < 9; i += 1) {
     const angle = (i / 9) * Math.PI * 2 + rng.range(-0.18, 0.18);
     const radius = rng.range(155, 195);
@@ -232,8 +229,8 @@ export function buildWorld(scene, assets, { quality = "high" } = {}) {
   }
 
   // Clouds.
-  const cloudGeometry = new THREE.DodecahedronGeometry(1, 0);
-  const cloudMaterial = new THREE.MeshStandardMaterial({ color: 0xfffdf4, roughness: 1, flatShading: true });
+  const cloudGeometry = smoothGeometry(new THREE.DodecahedronGeometry(1, 0));
+  const cloudMaterial = createToonMaterial({ color: 0xfffdf4 });
   const clouds = [];
   const cloudCount = low ? 4 : 6;
   for (let i = 0; i < cloudCount; i += 1) clouds.push(makeCloud(scene, rng, cloudGeometry, cloudMaterial));
