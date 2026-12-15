@@ -89,6 +89,7 @@ const AudioSys = {
 
 /* ---------------- three setup ---------------- */
 const container = $('#game');
+const isCoarse = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || (navigator.maxTouchPoints || 0) > 0;
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -111,7 +112,8 @@ scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff1cf, 2.2);
 sun.position.set(13, 24, 9);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
+const shadowRes = isCoarse ? 1024 : 2048;
+sun.shadow.mapSize.set(shadowRes, shadowRes);
 sun.shadow.camera.left = -20; sun.shadow.camera.right = 20;
 sun.shadow.camera.top = 22; sun.shadow.camera.bottom = -22;
 sun.shadow.camera.far = 70;
@@ -1226,6 +1228,10 @@ function startRun(stage) {
   updateAbilityChips();
   refreshMenu();
   showHintTemporarily();
+  if (isCoarse && !startRun._hinted) {
+    startRun._hinted = true;
+    setTimeout(() => { if (state === 'playing') toast('按住屏幕拖动移动 · 松手站定射箭'); }, 650);
+  }
 }
 
 function nextRoom() {
@@ -1441,7 +1447,10 @@ function updateHud() {
   $('#hud-level').textContent = run.level;
   $('#hud-coins').textContent = profile.coins;
   $('#hud-gems').textContent = profile.gems;
-  $('#stage-pill').textContent = `第 ${run.stage} 章 · 第 ${run.room} 关`;
+  const narrowHud = window.innerWidth <= 520;
+  $('#stage-pill').textContent = narrowHud
+    ? `第${run.stage}章 ${run.room}/5`
+    : `第 ${run.stage} 章 · 第 ${run.room} 关`;
   const alive = enemies.filter((e) => !e.dead).length;
   $('#enemy-count').textContent = doorOpen ? '✓ 已清理 · 去大门!' : `敌人 ${alive}`;
   $('#enemy-count').style.opacity = doorOpen ? 1 : 0.92;
@@ -1503,6 +1512,8 @@ function refreshMenu() {
   $('#menu-stage').textContent = `第 ${profile.unlockedStage} 章`;
   $('#best-line').textContent = `最高抵达 第 ${profile.bestStage} 章 · 累计击破 ${profile.totalKills}`;
   $('#menu-sound-btn').textContent = `音效：${profile.sound ? '开' : '关'}`;
+  const pauseSound = $('#pause-sound-btn');
+  if (pauseSound) pauseSound.textContent = `音效：${profile.sound ? '开' : '关'}`;
   $('#sound-btn').textContent = profile.sound ? '♪' : '✕';
   const map = { atk: ['atkLv', '#up-atk-level', '#up-atk-cost'], hp: ['hpLv', '#up-hp-level', '#up-hp-cost'], spd: ['spdLv', '#up-spd-level', '#up-spd-cost'] };
   for (const kind of Object.keys(map)) {
@@ -1533,7 +1544,8 @@ function toMenu() {
 
 /* ---------------- input ---------------- */
 const keys = new Set();
-const joy = { active: false, id: null, baseX: 0, baseY: 0, dx: 0, dy: 0, mag: 0 };
+const JOY_RADIUS = 52;
+const joy = { active: false, id: null, baseX: 0, baseY: 0, startX: 0, startY: 0, dx: 0, dy: 0, mag: 0 };
 window.addEventListener('keydown', (e) => {
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
   keys.add(e.code);
@@ -1551,36 +1563,57 @@ window.addEventListener('keydown', (e) => {
 window.addEventListener('keyup', (e) => keys.delete(e.code));
 
 const canvas = renderer.domElement;
+const joystickEl = $('#joystick');
+const joystickKnob = $('#joystick-knob');
+
+function resetJoystick() {
+  if (!joy.active) return;
+  const id = joy.id;
+  joy.active = false; joy.id = null; joy.dx = 0; joy.dy = 0; joy.mag = 0;
+  if (id !== null && canvas.hasPointerCapture && canvas.hasPointerCapture(id)) {
+    try { canvas.releasePointerCapture(id); } catch (err) { /* ignore */ }
+  }
+  joystickEl.classList.add('hidden');
+  joystickKnob.style.transform = 'translate(-50%,-50%)';
+}
+
 canvas.addEventListener('pointerdown', (e) => {
   AudioSys.ensure();
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
   if (state !== 'playing' || joy.active) return;
+  e.preventDefault();
   joy.active = true; joy.id = e.pointerId;
-  joy.baseX = e.clientX; joy.baseY = e.clientY; joy.dx = 0; joy.dy = 0; joy.mag = 0;
-  const j = $('#joystick');
-  j.classList.remove('hidden');
-  j.style.left = e.clientX + 'px';
-  j.style.top = e.clientY + 'px';
-  $('#joystick-knob').style.transform = 'translate(-50%,-50%)';
-  canvas.setPointerCapture(e.pointerId);
+  joy.startX = e.clientX; joy.startY = e.clientY;
+  const pad = 68;
+  joy.baseX = clamp(e.clientX, pad, Math.max(pad, window.innerWidth - pad));
+  joy.baseY = clamp(e.clientY, pad, Math.max(pad, window.innerHeight - pad));
+  joy.dx = 0; joy.dy = 0; joy.mag = 0;
+  joystickEl.classList.remove('hidden');
+  joystickEl.style.left = joy.baseX + 'px';
+  joystickEl.style.top = joy.baseY + 'px';
+  joystickKnob.style.transform = 'translate(-50%,-50%)';
+  try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
 });
 canvas.addEventListener('pointermove', (e) => {
   if (!joy.active || e.pointerId !== joy.id) return;
-  let dx = e.clientX - joy.baseX, dy = e.clientY - joy.baseY;
+  e.preventDefault();
+  let dx = e.clientX - joy.startX, dy = e.clientY - joy.startY;
   const len = Math.hypot(dx, dy);
-  const maxR = 48;
-  if (len > maxR) { dx = (dx / len) * maxR; dy = (dy / len) * maxR; }
-  joy.dx = dx / maxR; joy.dy = dy / maxR;
-  joy.mag = clamp(len / maxR, 0, 1);
+  if (len > JOY_RADIUS) { dx = (dx / len) * JOY_RADIUS; dy = (dy / len) * JOY_RADIUS; }
+  joy.dx = dx / JOY_RADIUS; joy.dy = dy / JOY_RADIUS;
+  joy.mag = clamp(len / JOY_RADIUS, 0, 1);
   if (len < 6) { joy.dx = 0; joy.dy = 0; joy.mag = 0; }
-  $('#joystick-knob').style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+  joystickKnob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
 });
 function endJoy(e) {
-  if (e.pointerId !== joy.id) return;
-  joy.active = false; joy.id = null; joy.dx = 0; joy.dy = 0; joy.mag = 0;
-  $('#joystick').classList.add('hidden');
+  if (!joy.active || e.pointerId !== joy.id) return;
+  resetJoystick();
 }
 canvas.addEventListener('pointerup', endJoy);
 canvas.addEventListener('pointercancel', endJoy);
+canvas.addEventListener('lostpointercapture', endJoy);
+canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+window.addEventListener('blur', () => { keys.clear(); resetJoystick(); });
 
 function inputVector() {
   let x = 0, z = 0;
@@ -1621,6 +1654,8 @@ function toggleSound() {
 }
 $('#sound-btn').addEventListener('click', toggleSound);
 $('#menu-sound-btn').addEventListener('click', toggleSound);
+const pauseSoundBtn = $('#pause-sound-btn');
+if (pauseSoundBtn) pauseSoundBtn.addEventListener('click', toggleSound);
 $('#reset-profile-btn').addEventListener('click', () => {
   if (!confirm('确定要重置存档吗？金币、宝石和装备等级都会清零。')) return;
   profile = defaultProfile();
@@ -1647,6 +1682,8 @@ $$('.shop-card').forEach((card) => {
 function pauseGame() {
   if (state !== 'playing') return;
   state = 'paused';
+  resetJoystick();
+  keys.clear();
   updateAbilityChips();
   $('#pause').classList.remove('hidden');
 }
@@ -1657,7 +1694,11 @@ function resumeGame() {
   AudioSys.ensure();
 }
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && state === 'playing') pauseGame();
+  if (document.hidden) {
+    keys.clear();
+    resetJoystick();
+    if (state === 'playing') pauseGame();
+  }
 });
 
 /* ---------------- targeting ---------------- */
@@ -2197,20 +2238,44 @@ function updatePickups(dt) {
 
 /* ---------------- camera ---------------- */
 const camTarget = new THREE.Vector3(0, 0, 2);
+// 横屏原始镜头：camera 在注视点后方 15.4、上方 21.5
+const CAM_BASE_DIST = Math.hypot(21.5, 15.4);
+const CAM_SIN_EL = 21.5 / CAM_BASE_DIST;
+const CAM_COS_EL = 15.4 / CAM_BASE_DIST;
+const _menuCamPos = new THREE.Vector3();
+function cameraMetrics() {
+  const aspect = Math.max(0.3, camera.aspect || window.innerWidth / Math.max(1, window.innerHeight));
+  const tanV = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5));
+  // 竖屏 / 窄屏时把镜头沿视线拉远，让房间左右墙壁都进入画面，避免屏幕外的敌人偷袭
+  const fitDist = (ROOM.hx + 1.4) / (tanV * aspect);
+  const dist = Math.max(CAM_BASE_DIST, fitDist);
+  const halfWidth = dist * tanV * aspect;
+  const maxShiftX = Math.max(0, halfWidth - (ROOM.hx + 1.5));
+  return { aspect, tanV, dist, halfWidth, maxShiftX, zoomOut: dist / CAM_BASE_DIST };
+}
 function updateCamera(dt) {
-  let tx, tz;
+  const m = cameraMetrics();
+  // 镜头拉远后同步推远雾效，避免竖屏画面发灰
+  scene.fog.near = m.dist + 7.5;
+  scene.fog.far = m.dist + 51.5;
   if (state === 'menu') {
-    tx = 0; tz = 1;
-    const drift = Math.sin(time * 0.16) * 1.6;
-    camera.position.lerp(new THREE.Vector3(drift, 23, 16.5), 1 - Math.pow(0.001, dt));
-    camTarget.lerp(new THREE.Vector3(0, 0, -1), 1 - Math.pow(0.001, dt));
+    const s = m.zoomOut;
+    const drift = Math.sin(time * 0.16) * 1.6 * s;
+    _menuCamPos.set(drift, 23 * s, 16.5 * s);
+    camera.position.lerp(_menuCamPos, 1 - Math.pow(0.001, dt));
+    const k = 1 - Math.pow(0.001, dt);
+    camTarget.x += (0 - camTarget.x) * k;
+    camTarget.y += (0 - camTarget.y) * k;
+    camTarget.z += (-1 - camTarget.z) * k;
   } else {
-    tx = clamp(player.pos.x * 0.62, -5.5, 5.5);
-    tz = clamp(player.pos.z * 0.52 - 2.2, -8.0, 8.5); // bias view toward the door/enemies ahead
+    const desiredX = clamp(player.pos.x * 0.62, -5.5, 5.5);
+    const tx = clamp(desiredX, -m.maxShiftX, m.maxShiftX);
+    const tz = clamp(player.pos.z * 0.52 - 2.2, -8.0, 8.5);
     const k = 1 - Math.pow(0.001, dt * 2.2);
     camTarget.x += (tx - camTarget.x) * k;
     camTarget.z += (tz - camTarget.z) * k;
-    camera.position.set(camTarget.x, 21.5, camTarget.z + 14.2);
+    const groundZ = camTarget.z - 1.2;
+    camera.position.set(camTarget.x, m.dist * CAM_SIN_EL, groundZ + m.dist * CAM_COS_EL);
   }
   camera.lookAt(camTarget.x, 0, camTarget.z - 1.2);
 }
@@ -2298,6 +2363,16 @@ window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
+  resetJoystick();
+  if (run && stats) updateHud();
+});
+window.addEventListener('orientationchange', () => {
+  setTimeout(() => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    if (run && stats) updateHud();
+  }, 120);
 });
 
 /* ---------------- init ---------------- */
@@ -2318,11 +2393,16 @@ try {
   player.group.position.copy(player.pos);
   setLoading(70, '准备弓箭');
   refreshMenu();
+  if (isCoarse) {
+    const foot = $('.menu-foot');
+    if (foot) foot.textContent = '按住屏幕拖动移动 · 松手站定自动射箭 · 低模原创素材';
+  }
   setLoading(100);
   setTimeout(() => {
     $('#loading').classList.add('hidden');
     $('#menu').classList.remove('hidden');
     state = 'menu';
+    updateCamera(1);
   }, 260);
   animate();
 } catch (err) {
@@ -2339,6 +2419,13 @@ window.__archero = {
   get player() { return player; },
   get enemies() { return enemies; },
   get profile() { return profile; },
+  get camera() { return camera; },
+  get joy() { return joy; },
+  metrics() { return cameraMetrics(); },
+  project(x, y, z) {
+    const v = new THREE.Vector3(x, y, z).project(camera);
+    return { x: (v.x * 0.5 + 0.5) * window.innerWidth, y: (-v.y * 0.5 + 0.5) * window.innerHeight, z: v.z };
+  },
   startRun,
   nextRoom,
   killAll() { for (const e of [...enemies]) if (!e.dead) { e.hp = 1; damageEnemy(e, 99999); } },

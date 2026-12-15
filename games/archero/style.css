@@ -11,7 +11,7 @@ body{position:relative}
 #game canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
 #vignette{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,rgba(20,40,25,.20) 100%)}
 .hidden{display:none!important}
-button{font-family:inherit;color:inherit}
+button{font-family:inherit;color:inherit;touch-action:manipulation}
 
 /* ---------- HUD ---------- */
 #hud{position:fixed;inset:0;z-index:10;pointer-events:none}
@@ -36,12 +36,13 @@ button{font-family:inherit;color:inherit}
 .boss-bar span{display:block;font-size:10px;font-weight:900;letter-spacing:.14em;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.45);margin-bottom:3px}
 .boss-track{height:13px;border-radius:99px;background:rgba(35,20,20,.55);border:2px solid #ffd9d2;overflow:hidden}
 #boss-fill{height:100%;width:100%;background:linear-gradient(180deg,#ff8a76,#d94b4b);transition:width .15s}
-.hud-right{display:flex;gap:7px;align-items:center;pointer-events:auto}
+.hud-right{display:flex;gap:7px;align-items:center;pointer-events:none}
 .wallet{display:flex;align-items:center;gap:5px;padding:7px 12px;font-size:13px}
 .coin-icon{display:inline-block;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffe98a,#ffcf4a 60%,#e8a91c);border:2px solid #b97e0e;flex:0 0 auto}
 .coin-icon.sm{width:12px;height:12px;border-width:1px}
 .gem-icon{display:inline-block;width:14px;height:14px;margin-left:6px;background:linear-gradient(135deg,#a8e6ff,#4db8e8);clip-path:polygon(50% 0,100% 38%,50% 100%,0 38%);flex:0 0 auto}
-.icon-btn{width:40px;height:40px;border-radius:12px;border:2px solid rgba(255,255,255,.75);background:var(--paper);box-shadow:var(--shadow);font-size:16px;font-weight:900;cursor:pointer}
+.icon-btn{position:relative;pointer-events:auto;width:40px;height:40px;border-radius:12px;border:2px solid rgba(255,255,255,.75);background:var(--paper);box-shadow:var(--shadow);font-size:16px;font-weight:900;cursor:pointer}
+#pause-btn::after{content:"";position:absolute;inset:-7px -7px -7px -4px}
 .icon-btn:active{transform:scale(.94)}
 .enemy-count{position:absolute;top:calc(112px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:5px 13px;font-size:11px;font-weight:900;letter-spacing:.05em}
 #abilities-bar{position:absolute;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:5px;flex-wrap:wrap;max-width:46vw}
@@ -61,8 +62,8 @@ button{font-family:inherit;color:inherit}
 .dmg.hurt{color:#ff8f82;font-size:17px}
 
 /* joystick */
-#joystick{position:fixed;z-index:20;width:116px;height:116px;border-radius:50%;background:rgba(255,247,230,.16);border:2px solid rgba(255,247,230,.5);pointer-events:none;transform:translate(-50%,-50%)}
-#joystick-knob{position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;background:rgba(255,247,230,.85);border:2px solid rgba(255,255,255,.9);box-shadow:0 6px 16px rgba(0,0,0,.25);transform:translate(-50%,-50%)}
+#joystick{position:fixed;z-index:20;width:124px;height:124px;border-radius:50%;background:rgba(255,247,230,.16);border:2px solid rgba(255,247,230,.5);pointer-events:none;transform:translate(-50%,-50%)}
+#joystick-knob{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;background:rgba(255,247,230,.85);border:2px solid rgba(255,255,255,.9);box-shadow:0 6px 16px rgba(0,0,0,.25);transform:translate(-50%,-50%)}
 
 /* ---------- overlays / menu ---------- */
 .overlay{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px}
@@ -71,7 +72,7 @@ button{font-family:inherit;color:inherit}
 .resource-pill{display:flex;align-items:center;gap:6px;background:rgba(35,64,47,.88);color:var(--cream);border:2px solid rgba(255,247,230,.35);border-radius:99px;padding:7px 14px;font-size:13px;box-shadow:var(--shadow)}
 .resource-pill .plus{color:var(--sun);font-weight:900}
 .stage-res{margin-left:auto}
-.menu-center{margin-top:auto;margin-bottom:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:0;max-height:100%;overflow-y:auto;padding:8px 0}
+.menu-center{margin-top:auto;margin-bottom:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:0;max-height:100%;width:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 0}
 .logo-badge{background:var(--sun);color:#7a5410;font-size:9px;font-weight:900;letter-spacing:.22em;padding:5px 12px;border-radius:99px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
 .logo{margin:8px 0 0;font-size:clamp(38px,9vw,64px);line-height:1;color:#fff;letter-spacing:.02em;text-shadow:0 4px 0 #2e7d46,0 8px 0 rgba(0,0,0,.12),0 14px 30px rgba(0,0,0,.35)}
 .logo em{display:block;font-style:normal;font-size:.42em;letter-spacing:.34em;color:#ffe27a;margin-top:6px;text-shadow:0 3px 0 rgba(120,80,10,.5)}
@@ -170,18 +171,65 @@ button{font-family:inherit;color:inherit}
   .hud-top{gap:6px}
   .hint{display:none}
   .enemy-count{top:calc(104px + env(safe-area-inset-top))}
-  .ability-grid{grid-template-columns:1fr;gap:8px;max-height:56vh;overflow-y:auto}
-  .ability-card{flex-direction:row;text-align:left;padding:10px 12px;align-items:center}
-  .ability-card .a-ico{width:44px;height:44px;font-size:22px;margin:0;flex:0 0 auto}
-  .ability-card p{min-height:0;margin-top:2px}
-  .ability-card .a-rarity{order:5}
-  .shop-card{width:104px}
+  .ability-grid{grid-template-columns:1fr;gap:8px;max-height:56vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .ability-card{display:grid;grid-template-columns:46px minmax(0,1fr) auto;grid-template-rows:auto auto auto;gap:0;column-gap:10px;row-gap:1px;text-align:left;padding:10px 12px;align-items:center}
+  .ability-card .a-ico{grid-column:1;grid-row:1 / 4;width:46px;height:46px;font-size:23px;margin:0}
+  .ability-card > span:nth-child(2){grid-column:2;grid-row:1}
+  .ability-card .a-rarity{grid-column:2;grid-row:2;order:0}
+  .ability-card p{grid-column:2;grid-row:3;min-height:0;margin:2px 0 0;font-size:10px;line-height:1.45}
+  .ability-card .a-lvl{grid-column:3;grid-row:1 / 4;align-self:center;white-space:nowrap}
+  .levelup-keys{display:none}
+  .shop-row{flex-wrap:nowrap;width:100%;max-width:340px;gap:6px}
+  .shop-card{flex:1 1 0;width:auto;min-width:0;padding:10px 4px 8px}
+  .shop-card b{font-size:12px}
+  .menu-links{flex-wrap:wrap;justify-content:center}
   .menu-top{flex-wrap:wrap}
   .resource-pill{font-size:11px;padding:6px 11px}
+  .toast{left:10px;right:10px;width:fit-content;max-width:calc(100vw - 20px);margin:0 auto;transform:translateY(8px);white-space:normal;text-align:center;font-size:11px;padding:7px 14px;top:62%}
+  .toast.show{transform:translateY(0)}
 }
-@media (max-width:430px){
-  .hud-top{left:8px;right:8px}
-  .wallet b{font-size:11px}
-  #abilities-bar{max-width:62vw}
+@media (max-width:480px){
+  .hud-top{left:8px;right:8px;gap:4px}
+  .hud-left{gap:5px}
+  .hero-badge{width:34px;height:34px;font-size:15px;border-width:2px}
+  .hero-badge .lvl{min-width:18px;height:18px;font-size:9px;right:-4px;bottom:-5px;border-width:2px;padding:0 4px}
+  .bars{width:70px;gap:3px}
+  .hp-bar{height:15px}
+  .xp-bar{height:11px}
+  .hp-bar span{font-size:8px;line-height:1}
+  .xp-bar{height:12px}
+  .xp-bar span{display:none}
+  .hud-center{gap:4px}
+  .stage-pill{font-size:10px;padding:5px 9px;letter-spacing:.03em}
+  .room-dots{gap:4px}
+  .room-dots i{width:7px;height:7px}
+  .hud-right{gap:4px}
+  #sound-btn{display:none}
+  .wallet{padding:4px 7px;font-size:10px;gap:3px}
+  .wallet .gem-icon{margin-left:2px;width:11px;height:11px}
+  .wallet .coin-icon{width:13px;height:13px}
+  .icon-btn{width:31px;height:31px;font-size:14px;border-radius:10px}
+  .enemy-count{top:calc(88px + env(safe-area-inset-top));font-size:10px;padding:4px 10px}
+  .boss-bar{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);width:min(280px,64vw)}
+  #abilities-bar{left:8px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:64vw;gap:4px}
+  .abi-chip{padding:3px 7px 3px 4px;font-size:9px;gap:3px}
+  .abi-chip .abi-ico{width:16px;height:16px;font-size:10px}
+  .toast{top:62%}
   .logo{font-size:42px}
+  .big-btn.start{padding:15px 40px}
+  .shop-row{max-width:318px}
+  .shop-ico{width:34px;height:34px;font-size:17px}
+  .shop-card .cost{padding:3px 7px;font-size:11px}
+  .dialog-card{padding:22px 18px 18px}
+}
+@media (max-height:620px) and (orientation:landscape){
+  .menu-center{padding:4px 0}
+  .shop-row{margin-top:10px}
+  .logo{font-size:34px}
+  .tagline{margin:6px 0 10px}
+  .big-btn.start{padding:11px 36px;font-size:20px}
+  .shop-card{padding:7px 8px 6px}
+  .shop-ico{width:28px;height:28px;font-size:15px}
+  .menu-links{margin-top:8px}
+  .menu-foot{display:none}
 }
