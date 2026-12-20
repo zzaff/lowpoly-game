@@ -398,13 +398,19 @@ function renderGame(game) {
   $("#side-version").textContent = game.version || "1.0";
   $("#side-added").textContent = formatDate(game.added);
 
+  // 版本号作为缓存破坏参数：更新 data/games.json 里的 version 即可让 iframe / 直链立即拿到新版本
+  const version = encodeURIComponent(game.version || "1.0");
+  const withVersion = (u) => {
+    if (!u) return u;
+    return u + (u.includes("?") ? "&" : "?") + "v=" + version;
+  };
   const standalone = $("#standalone-link");
-  if (standalone) standalone.href = game.url;
+  if (standalone) standalone.href = withVersion(game.url);
 
   const frame = $("#game-frame");
   if (frame) {
     frame.title = `${game.title} 游戏画面`;
-    frame.src = game.url;
+    frame.src = withVersion(game.url);
     const loading = $("#player-loading");
     const hideLoading = () => {
       if (!loading) return;
