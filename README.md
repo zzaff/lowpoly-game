@@ -11,7 +11,7 @@
 当前包含 **2 款游戏**：
 
 - **低模贪吃蛇** — 无尽 / 大逃杀 / 竞技场，22 款皮肤，8 种背景。
-- **弓箭骑士 Archero** — 站定射箭、逐房间清关、升级三选一、每章 Boss。
+- **弓箭骑士 Archero** — 日式动漫赛璐璐渲染的和风神社庭院，站定射箭、逐房间清关、升级三选一、每章 Boss，四季主题轮换。
 
 仓库：<https://github.com/zzaff/lowpoly-game>
 
@@ -97,5 +97,5 @@ https://zzaff.github.io/lowpoly-game/
 ## 说明
 
 - 所有游戏、模型和 UI 为原创实现；不使用 Poki / Snake vs Worms 等商业游戏的原版素材或代码。
-- 当前游戏使用 three.js，模型由 Sculpta 生成。
+- 当前游戏使用 three.js：贪吃蛇模型由 Sculpta 生成；弓箭骑士的角色、场景与贴图全部由 three.js 与 Canvas 程序化生成。
 - 没有后端、没有数据库、没有构建步骤；游戏进度保存在浏览器 localStorage。
