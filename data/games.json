@@ -169,6 +169,46 @@
         "assets/covers/shenzhen-mahjong-menu.png",
         "assets/covers/shenzhen-mahjong-allclear.png"
       ]
+    },
+    {
+      "id": "paperio2",
+      "title": "Paper.io 2 中文版",
+      "subtitle": "一笔圈地，占领整个纸片世界",
+      "description": "离开领地画出彩色轨迹，绕回自家领地即可圈地占领；踩对手轨迹淘汰对手。3 种模式、4 张主题地图、16 位带被动能力的英雄，还有 100% 金币宝石雨奖励关卡。",
+      "longDescription": "《Paper.io 2 中文版》是一款原创实现的离线网页版圈地竞技游戏：在自家领地内移动是安全的，一旦离开就会留下彩色轨迹；轨迹闭合回到领地时，圈住的区域全部归你，连对手的土地也能一口吞下。踩到对手的轨迹即可将其淘汰，而撞上对手领地、自己的轨迹或边界则会出局。游戏提供经典模式（8 人乱斗）、团队模式（3v3 共享领地）与淘汰赛（6 人一命制）三种玩法，四张主题地图，以及 16 位拥有独特被动能力的英雄——加速、额外复活、免费复活、金币加成、宝石掉落等一应俱全。占领 100% 领地还会开启 15 秒金币宝石雨奖励关卡。所有界面、文案与音效均为中文；全部代码、程序化美术与 Web Audio 合成音效均为独立原创，不使用原游戏素材或联网服务，对手由本地 AI 扮演。",
+      "category": "竞技 / 休闲",
+      "tags": ["Paper.io 2", "圈地", "io", "竞技", "多人", "中文", "离线", "2D"],
+      "cover": "assets/covers/paperio2-cover.png",
+      "hero": "assets/covers/paperio2-hero.png",
+      "url": "games/paperio2/index.html",
+      "featured": false,
+      "status": "playable",
+      "statusLabel": "已上线",
+      "accent": "#ffc928",
+      "highlight": "3 种模式 · 4 张地图 · 16 位英雄 · 100% 奖励关",
+      "players": "单人 + 本地 AI",
+      "engine": "Canvas 2D",
+      "models": "程序化原创美术",
+      "added": "2026-12-23",
+      "version": "1.0",
+      "controls": [
+        { "label": "移动", "desktop": "WASD / 方向键", "mobile": "拖动左下角摇杆，或直接在画面上滑动" },
+        { "label": "暂停", "desktop": "空格 / P / Esc", "mobile": "点击左上角暂停按钮" },
+        { "label": "奖励关卡", "desktop": "鼠标移动，或 WASD / 方向键", "mobile": "手指在画面上移动" }
+      ],
+      "features": [
+        "经典圈地玩法：离开领地留下轨迹，回到自家领地闭合即可占领圈内区域，围困吞并对手",
+        "3 种模式：经典 8 人乱斗、团队 3v3 领地共享、淘汰赛 6 人一命制",
+        "4 张主题地图：糖果乐园、纸艺原野、霓虹夜市、黄金沙海，各配小地图与实时视野",
+        "16 位原创英雄与专属被动：加速、额外复活、免费复活、金币加成、宝石掉落等",
+        "100% 奖励关卡：15 秒金币宝石雨；另含每日宝箱、每日任务、6 个成就与荣耀排行榜",
+        "完整中文界面、原创程序化美术与 Web Audio 合成音效；离线可玩，支持桌面与手机触屏"
+      ],
+      "screenshots": [
+        "assets/covers/paperio2-gameplay.png",
+        "assets/covers/paperio2-heroes.png",
+        "assets/covers/paperio2-bonus.png"
+      ]
     }
   ]
 }
