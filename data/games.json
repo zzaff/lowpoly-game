@@ -129,6 +129,46 @@
         "assets/covers/cat-pizza-customers.png",
         "assets/covers/cat-pizza-settings.png"
       ]
+    },
+    {
+      "id": "shenzhen-mahjong",
+      "title": "深圳麻将 Shenzhen Mahjong",
+      "subtitle": "动物滑块消除 · 40 关益智挑战",
+      "description": "点击或拖动可爱的动物牌，把相同动物凑到同一行、列消除；在倒计时结束前清空棋盘，挑战全部 40 关。",
+      "longDescription": "《深圳麻将 Shenzhen Mahjong》是 Adgard 开发、原版发布于 Poki 的动物主题滑块消除益智游戏。点击两张处在同一行或同一列且无遮挡的相同动物即可配对；按住并拖动动物牌，可以把整段牌推入空位，让相同动物对齐消除。40 个关卡从 4×4 逐步扩大到 11×8，动物种类越来越多，倒计时也越来越紧张；无路可走时自动重排，并提供洗牌、魔法消除、提示三种道具。本作是原版的中文离线接入版：完整保留原版关卡、美术、音效与动画，完成简体中文本地化，并移除广告与联网统计，胶片奖励按钮在离线版中直接赠送 1 次使用机会。",
+      "category": "益智 / 消除",
+      "tags": ["Shenzhen Mahjong", "深圳麻将", "动物", "消除", "连连看", "滑块", "2D", "中文"],
+      "cover": "assets/covers/shenzhen-mahjong-cover.png",
+      "hero": "assets/covers/shenzhen-mahjong-hero.png",
+      "url": "games/shenzhen-mahjong/index.html",
+      "featured": false,
+      "status": "playable",
+      "statusLabel": "已上线",
+      "accent": "#23b39a",
+      "highlight": "40 关 · 动物滑块消除 · 中文离线无广告",
+      "players": "单人",
+      "engine": "Phaser 3",
+      "models": "原版手绘 2D",
+      "added": "2026-12-23",
+      "version": "1.0.0",
+      "controls": [
+        { "label": "点击配对", "desktop": "先后点击同一直线上无遮挡的两张相同动物", "mobile": "轻触两张可配对的相同动物" },
+        { "label": "拖动凑对", "desktop": "按住动物牌拖向空位，把连续牌段推入空位", "mobile": "按住动物牌向空位方向滑动" },
+        { "label": "道具 / 暂停", "desktop": "右侧洗牌、魔法棒、提示；左上角暂停", "mobile": "点右侧道具与左上角暂停按钮" }
+      ],
+      "features": [
+        "40 个关卡：棋盘从 4×4 扩大到 11×8，动物种类与倒计时压力逐关提升",
+        "点击消除 + 拖动推牌两种操作，无路可走时自动打乱重排",
+        "前 3 关手型与紫框教学提示；每个关卡均可用灯泡提示",
+        "洗牌、魔法消除、提示三种道具，每关各 2 次，离线版用尽后可直接补 1 次",
+        "原版动物牌面、背景、音效、动画与弹窗完整保留，简体中文界面",
+        "离线接入：0 外部请求、无广告、无统计，支持桌面与手机竖屏"
+      ],
+      "screenshots": [
+        "assets/covers/shenzhen-mahjong-gameplay.png",
+        "assets/covers/shenzhen-mahjong-menu.png",
+        "assets/covers/shenzhen-mahjong-allclear.png"
+      ]
     }
   ]
 }

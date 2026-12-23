@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  <meta name="theme-color" content="#bdd99d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="application-name" content="深圳麻将" />
+  <meta name="apple-mobile-web-app-title" content="深圳麻将" />
+  <meta name="msapplication-starturl" content="./" />
+  <meta name="description" content="深圳麻将是一款趣味十足的动物滑块消除益智游戏：点击或拖动可爱的动物牌，将相同动物对齐消除，在时间耗尽前清空棋盘！" />
+  <title>深圳麻将 · 趣味动物滑块消除</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=1.0.0" />
+  <script src="./sdk/poki-sdk-offline.js?v=1.0.0"></script>
+  <style>
+    @font-face {
+      font-family: 'SZFont';
+      src: url('assets/font/ZCOOLKuaiLe-zh.woff2?v=1.0.0') format('woff2');
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+    }
+
+    .loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #bdd99d;
+      transition: opacity 0.75s, visibility 0.75s;
+      z-index: 10;
+    }
+
+    .loader--hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader::after {
+      content: "";
+      width: 75px;
+      height: 75px;
+      border: 15px solid #dddddd;
+      border-top-color: #009578;
+      border-radius: 50%;
+      animation: loading 0.75s ease infinite;
+    }
+
+    @keyframes loading {
+      from { transform: rotate(0turn); }
+      to { transform: rotate(1turn); }
+    }
+
+    html,
+    body {
+      background-color: #bdd99d;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      height: 100%;
+      width: 100%;
+      overscroll-behavior: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #game-container {
+      width: 100%;
+      height: 100%;
+      background-image: url('assets/bg/abstract-v2.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+      touch-action: none;
+    }
+
+    @media (orientation: portrait) {
+      #game-container {
+        background-image: url('assets/bg/abstract-portrait-v2.jpg');
+      }
+    }
+
+    .font-preload {
+      position: absolute;
+      left: -9999px;
+      top: -9999px;
+      visibility: hidden;
+      pointer-events: none;
+      font-family: 'SZFont', sans-serif;
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div id="game-container"></div>
+  <div class="loader" role="status" aria-label="加载中"></div>
+  <div class="font-preload" aria-hidden="true">深圳麻将暂停中过关啦时间到全部通关得分无棋可走自动洗牌游戏作者美术音效特别感谢</div>
+
+  <script>
+    window.removedLoader = false;
+    window.dontUseIt = false;
+    window.rewarded = false;
+    window.reward = false;
+    window.beforeAdsInited = true;
+    window.noads = false;
+    window.no_ad = false;
+    window.firstStart = false;
+    window.errorCounter = 0;
+    window.compl = null;
+    window.adType = 'none';
+    window.wasAds = false;
+
+    // 提前触发中文子集字体加载；游戏内其它文字都在此子集内
+    if (document.fonts && document.fonts.load) {
+      window.__zhFontReady = document.fonts.load('34px SZFont', '深圳麻将').catch(function () {});
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (!window.dontUseIt) {
+        if (document.hidden && window.compl && window.compl.sounds) {
+          window.compl.sounds.disable();
+        } else if (window.compl && window.compl.sounds) {
+          window.compl.sounds.enable();
+        }
+      }
+    });
+
+    window.addEventListener('wheel', function (ev) { ev.preventDefault(); }, { passive: false });
+    window.addEventListener('keydown', function (ev) {
+      if (['ArrowDown', 'ArrowUp', ' '].includes(ev.key)) {
+        ev.preventDefault();
+      }
+    });
+
+    window.onload = function () {
+      var loader = document.querySelector('.loader');
+      if (!loader) return;
+      loader.classList.add('loader--hidden');
+      loader.addEventListener('transitionend', function () {
+        if (window.removedLoader === false) {
+          document.body.removeChild(loader);
+        }
+        window.removedLoader = true;
+      });
+    };
+  </script>
+  <script defer src="./bundle.min.js?v=1.0.0"></script>
+</body>
+</html>
