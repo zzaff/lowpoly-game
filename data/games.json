@@ -89,6 +89,46 @@
         "assets/covers/archero-upgrade.png",
         "assets/covers/archero-boss.png"
       ]
+    },
+    {
+      "id": "cat-pizza",
+      "title": "猫咪披萨 Cat Pizza",
+      "subtitle": "猫猫店长的披萨小店 · 模拟经营",
+      "description": "扮演系着围裙的猫咪店长，招待进门的猫咪顾客、端上热腾腾的披萨赚金币，把路边小店经营成最受欢迎的猫咪披萨餐厅。",
+      "longDescription": "《猫咪披萨 Cat Pizza》是一款画风软糯的手绘 2D 模拟经营游戏：你是披萨店里唯一的猫咪店长，从一家只有几张桌子的小店起步。为进门的猫咪顾客接单，烤好披萨并细心上菜，赚取金币，再购买收银机、添置厨房设备与桌椅、扩建餐厅和菜单。顾客会带着不同的订单陆续上门，先服务谁、怎么规划路线，全看你的经营节奏。本作是原版 Poki 发行版本 v1.2.3（Cosmonautic Games 开发）的授权接入，并做了离线化处理：无广告、无联网统计，看广告领奖励在离线版中直接生效。",
+      "category": "经营 / 模拟",
+      "tags": ["Cat Pizza", "猫咪", "披萨", "模拟经营", "餐厅", "2D"],
+      "cover": "assets/covers/cat-pizza-cover.png",
+      "hero": "assets/covers/cat-pizza-hero.png",
+      "url": "games/cat-pizza/index.html",
+      "featured": false,
+      "status": "playable",
+      "statusLabel": "已上线",
+      "accent": "#f08a4b",
+      "highlight": "授权原版 · 猫猫店长 · 离线无广告",
+      "players": "单人",
+      "engine": "GDevelop 5",
+      "models": "原版手绘 2D",
+      "added": "2026-12-23",
+      "version": "1.2.3",
+      "controls": [
+        { "label": "移动", "desktop": "WASD / 方向键", "mobile": "屏幕虚拟摇杆" },
+        { "label": "经营", "desktop": "靠近顾客接单，烤好披萨后上菜收金币", "mobile": "用摇杆靠近顾客接单与上菜" },
+        { "label": "设置", "desktop": "点击左上角齿轮（声音 / 音乐）", "mobile": "点击左上角齿轮" }
+      ],
+      "features": [
+        "扮演猫咪店长经营披萨小店：接单、烘焙披萨、上菜、收金币",
+        "用金币升级餐厅：购买收银机，添置厨房设备、桌椅并扩建店面与菜单",
+        "软糯手绘卡通画风：猫咪店长与各色猫咪顾客的待机、行走动画",
+        "原版 Poki 发行版本 v1.2.3（Cosmonautic Games 开发）授权接入",
+        "离线适配：移除广告与联网统计，看广告领奖励直接发放",
+        "支持键盘（WASD / 方向键）与移动端触屏虚拟摇杆，设置里可开关声音与音乐"
+      ],
+      "screenshots": [
+        "assets/covers/cat-pizza-shop.png",
+        "assets/covers/cat-pizza-customers.png",
+        "assets/covers/cat-pizza-settings.png"
+      ]
     }
   ]
 }

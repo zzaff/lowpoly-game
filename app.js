@@ -113,7 +113,7 @@ function comingCard() {
     <div class="game-card game-card--coming">
       <div class="coming-mark">＋</div>
       <h3>下一款游戏</h3>
-      <p>这个位置留给下一款低模小游戏。游戏库已经准备好继续长大。</p>
+      <p>这个位置留给下一款小游戏。游戏库已经准备好继续长大。</p>
       <a class="text-link" href="./about.html#add-game">查看接入说明 →</a>
     </div>
   `;

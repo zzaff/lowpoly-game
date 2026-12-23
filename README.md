@@ -2,16 +2,18 @@
 
 在线游玩：<https://zzaff.github.io/lowpoly-game/>
 
-一个可以持续加入新游戏的静态 low-poly 小游戏门户。
+一个可以持续加入新游戏的小游戏馆：既有原创 low-poly 小游戏，也有经授权接入的佳作。
 
 ![门户首页](docs/site-home.png)
 ![游戏详情页](docs/site-game.png)
 ![弓箭骑士详情页](docs/site-archero.png)
+![猫咪披萨详情页](docs/site-cat-pizza.png)
 
-当前包含 **2 款游戏**：
+当前包含 **3 款游戏**：
 
-- **低模贪吃蛇** — 无尽 / 大逃杀 / 竞技场，22 款皮肤，8 种背景。
-- **弓箭骑士 Archero** — 日式动漫赛璐璐渲染的和风神社庭院，站定射箭、逐房间清关、升级三选一、每章 Boss，四季主题轮换。
+- **低模贪吃蛇** — 原创 low-poly 无尽 / 大逃杀 / 竞技场，22 款皮肤，8 种背景。
+- **弓箭骑士 Archero** — 原创日式动漫赛璐璐渲染的和风神社庭院，站定射箭、逐房间清关、升级三选一、每章 Boss，四季主题轮换。
+- **猫咪披萨 Cat Pizza** — 经授权接入的原版 Poki 发行版本（Cosmonautic Games 开发，v1.2.3）：手绘 2D 模拟经营，扮演猫咪店长接单、烤披萨、赚金币升级餐厅；已做去广告、去统计的离线适配。
 
 仓库：<https://github.com/zzaff/lowpoly-game>
 
@@ -55,8 +57,9 @@ data/
 assets/
   covers/             封面和截图
 games/
-  lowpoly-snake/      第一款游戏，完整自包含
-  archero/            第二款游戏，完整自包含
+  lowpoly-snake/      第一款原创游戏，完整自包含
+  archero/            第二款原创游戏，完整自包含
+  cat-pizza/          第三款：经授权接入的原版 Cat Pizza（离线适配）
 docs/
   ADDING_A_GAME.md    详细接入说明
   site-*.png          站点截图
@@ -96,6 +99,9 @@ https://zzaff.github.io/lowpoly-game/
 
 ## 说明
 
-- 所有游戏、模型和 UI 为原创实现；不使用 Poki / Snake vs Worms 等商业游戏的原版素材或代码。
-- 当前游戏使用 three.js：贪吃蛇模型由 Sculpta 生成；弓箭骑士的角色、场景与贴图全部由 three.js 与 Canvas 程序化生成。
-- 没有后端、没有数据库、没有构建步骤；游戏进度保存在浏览器 localStorage。
+- 原创游戏：`低模贪吃蛇` 与 `弓箭骑士 Archero` 的代码、模型和 UI 为原创实现，不使用 Poki / Snake vs Worms 等商业游戏的原版素材或代码。
+  - 贪吃蛇模型由 Sculpta 生成；弓箭骑士的角色、场景与贴图全部由 three.js 与 Canvas 程序化生成。
+- 授权接入：`猫咪披萨 Cat Pizza` 是原版 Poki 发行版本（Cosmonautic Games 开发，v1.2.3），经授权在本站公开托管，游戏本体、美术、音频与代码版权归原作者 / 发行方所有。
+  - 接入时仅做离线适配与嵌入微调：把广告 SDK 换成本地无广告桩、移除统计上报、补齐缺失的 manifest、聚焦画布时避免外层页面滚动；改动清单见 [`games/cat-pizza/README.md`](games/cat-pizza/README.md)。
+- 引擎：原创游戏使用 three.js；`猫咪披萨` 为 GDevelop 5.5 导出的 HTML5 游戏。
+- 没有后端、没有数据库、没有构建步骤；游戏进度保存在浏览器本地存储（localStorage / IndexedDB）。

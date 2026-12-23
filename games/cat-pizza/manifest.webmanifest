@@ -1,0 +1,9 @@
+{
+  "name": "Cat Pizza",
+  "short_name": "Cat Pizza",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#000000",
+  "theme_color": "#000000"
+}
