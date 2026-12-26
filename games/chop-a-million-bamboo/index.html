@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#8fd3f4" />
+  <title>Chop a Million Bamboo!</title>
+  <script src="./sdk/poki-sdk-offline.js"></script>
+  <style>#loader{z-index:50;font-family:ui-rounded, "SF Pro Rounded", "Nunito", "Arial Rounded MT Bold", system-ui, -apple-system, "Segoe UI", Roboto, var(--cjk), "Noto Sans", sans-serif;background:radial-gradient(120% 90% at 50% 35%,#bfe9f7 0%,#8fd3f4 55%,#5fb6e0 100%);flex-direction:column;justify-content:center;align-items:center;gap:28px;transition:opacity .45s;display:flex;position:fixed;inset:0}#loader.done{opacity:0;pointer-events:none}#loader .ldT{text-align:center;text-transform:uppercase;color:#fff;letter-spacing:1px;font-weight:900;line-height:.92;animation:.7s cubic-bezier(.2,1.6,.4,1) both ldIn,2.4s ease-in-out .8s infinite ldBob;transform:rotate(-4deg)}#loader .ldT>*{paint-order:stroke fill;font-style:normal;text-decoration:none;display:block}#loader .ldT b{-webkit-text-stroke:2px #2b6a1f;text-shadow:0 4px #2b6a1f,0 7px #00000038;font-size:40px;animation:.5s cubic-bezier(.2,1.8,.4,1) .15s both ldPop}#loader .ldT i{color:#ffe14d;-webkit-text-stroke:2px #9a5b00;text-shadow:0 5px #9a5b00,0 9px #00000038;font-size:64px;animation:.5s cubic-bezier(.2,1.8,.4,1) .3s both ldPop}#loader .ldT u{color:#b8f27a;-webkit-text-stroke:2px #2b6a1f;text-shadow:0 4px #2b6a1f,0 7px #00000038;font-size:48px;animation:.5s cubic-bezier(.2,1.8,.4,1) .45s both ldPop}#loader .ldT u em{color:#ffe14d;-webkit-text-stroke-color:#9a5b00;text-shadow:0 4px #9a5b00;font-style:normal;animation:1.2s ease-in-out 1s infinite ldBang;display:inline-block;transform:rotate(10deg)translateY(-2px)}@keyframes ldIn{0%{opacity:0;transform:rotate(-4deg)scale(.4)}}@keyframes ldPop{0%{opacity:0;transform:scale(.3)translateY(20px)}}@keyframes ldBob{50%{transform:rotate(-2deg)translateY(-4px)}}@keyframes ldBang{0%,to{transform:rotate(10deg)translateY(-2px)scale(1)}15%{transform:rotate(18deg)translateY(-8px)scale(1.25)}30%{transform:rotate(6deg)translateY(-2px)scale(1)}}#loader .ldBox{flex-direction:column;align-items:center;gap:10px;display:flex}#loader .ldPct{color:#fff;-webkit-text-stroke:3px #101a3c;paint-order:stroke fill;text-shadow:0 3px #101a3c;font-variant-numeric:tabular-nums;font-size:34px;font-weight:900}#loader .ldBar{background:#ffffff8c;border:3px solid #101a3c;border-radius:12px;width:min(260px,70vw);height:24px;overflow:hidden;box-shadow:0 4px #101a3c}#loader .ldBar i{background:repeating-linear-gradient(90deg,#7cc65a 0 22px,#4f9a3e 22px 26px);border-radius:9px 4px 4px 9px;width:0;height:100%;display:block;box-shadow:inset 0 5px #ffffff40}#loader .ldTxt{color:#101a3c;opacity:.8;min-height:1.2em;font-size:17px;font-weight:800}</style>
+  <script type="module" crossorigin src="./assets/index-42hB6Vla.js?v=1.0"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CWQjnICE.css?v=1.0">
+</head>
+<body>
+  <div id="loader"><div class="ldT"><b></b><i></i><u><span></span><em>!</em></u></div>
+    <div class="ldBox"><div class="ldPct">0%</div><div class="ldBar"><i></i></div><div class="ldTxt"></div></div></div>
+  <script>
+    // Прогресс загрузки по этапам. Каждый этап задаёт нижнюю границу и потолок: полоса плавно ползёт
+    // к потолку, пока этап идёт, и никогда не откатывается. 100 % — только когда игра готова.
+    (() => {
+      const el = document.getElementById('loader'),
+        pct = el.querySelector('.ldPct'),
+        bar = el.querySelector('.ldBar i'),
+        txt = el.querySelector('.ldTxt');
+      // язык — как в src/i18n.js: выбор игрока (при том же языке площадки) → ?lang= → язык браузера → en; тексты подставляет сборка из src/locales
+      const LD = {"de":{"title":"Fäll eine Million Bambus!","title.a":"Fäll eine","title.b":"Million","title.c":"Bambus","loader.start":"Bambus wird gepflanzt…"},"en":{"title":"Chop a Million Bamboo!","title.a":"Chop a","title.b":"million","title.c":"bamboo","loader.start":"Planting bamboo…"},"es":{"title":"¡Corta un millón de bambús!","title.a":"¡Corta un","title.b":"millón","title.c":"de bambús","loader.start":"Plantando bambú…"},"fr":{"title":"Coupe un million de bambous !","title.a":"Coupe un","title.b":"million","title.c":"de bambous","loader.start":"On plante le bambou…"},"it":{"title":"Taglia un milione di bambù!","title.a":"Taglia un","title.b":"milione","title.c":"di bambù","loader.start":"Piantiamo il bambù…"},"ja":{"title":"竹を100万本切れ！","title.a":"竹を","title.b":"100万本","title.c":"切れ","loader.start":"竹を植えています…"},"ko":{"title":"대나무 백만 그루 베어라!","title.a":"대나무","title.b":"백만 그루","title.c":"베어라","loader.start":"대나무 심는 중…"},"pt":{"title":"Corte um milhão de bambus!","title.a":"Corte um","title.b":"milhão de","title.c":"bambus","loader.start":"Plantando bambu…"},"ru":{"title":"Сруби миллион бамбука!","title.a":"Сруби","title.b":"миллион","title.c":"бамбука","loader.start":"Сажаем бамбук…"},"tr":{"title":"Bir milyon bambu kes!","title.a":"Bir","title.b":"milyon","title.c":"bambu kes","loader.start":"Bambu dikiliyor…"},"zh":{"title":"砍下一百万根竹子！","title.a":"砍下","title.b":"一百万根","title.c":"竹子","loader.start":"种竹子中……"}};
+      const ok = c => (c = String(c || '').toLowerCase().split(/[-_]/)[0]) && LD[c] ? c : null;
+      // выбор игрока «en@ru» действует, пока язык площадки в адресе тот же, что при выборе
+      const q = new URLSearchParams(location.search), url = ok(q.get('lang'));
+      let ch = null;
+      try { ch = localStorage.getItem('bamboo-lang'); } catch { /* хранилище недоступно */ }
+      const [cp, cb] = String(ch || q.get('pick') || '').split('@');
+      const picked = ok(cp) && (!url || (ok(cb) || null) === url) ? ok(cp) : null;
+      const lang = picked || url ||
+        [...(navigator.languages || []), navigator.language].map(ok).find(Boolean) || 'en';
+      const L = LD[lang] || LD.en;
+      if (L) {
+        document.documentElement.lang = lang;
+        document.title = L.title;
+        el.querySelector('.ldT b').textContent = L['title.a'];
+        el.querySelector('.ldT i').textContent = L['title.b'];
+        el.querySelector('.ldT u span').textContent = L['title.c'];
+        txt.textContent = L['loader.start'];
+      }
+      let p = 0, floor = 0, ceil = 40, last = performance.now();
+      window.ldStep = (f, c, text) => {
+        floor = Math.max(floor, f);
+        ceil = Math.max(ceil, c);
+        if (text) txt.textContent = text;
+        tick();
+      };
+      function tick() {
+        const now = performance.now(),
+          dt = Math.min(0.25, (now - last) / 1000);
+        last = now;
+        p = Math.max(p, floor);
+        p += (ceil - p) * (1 - Math.exp(-dt * 0.9));
+        const v = Math.min(100, Math.floor(p));
+        pct.textContent = v + '%';
+        bar.style.width = v + '%';
+      }
+      (function loop() {
+        if (!el.isConnected) return;
+        tick();
+        requestAnimationFrame(loop);
+      })();
+    })();
+  </script>
+  <canvas id="game"></canvas>
+  <div id="bagTag"><span id="bag">0/45</span></div>
+  <div id="hud">
+    <div class="pill" id="moneyPill"><span class="coin"></span><span id="money">0</span></div>
+    <div id="goal"><div class="fillWrap"><div id="goalFill"></div></div><div class="txt"><span class="bamIcon"></span><b id="goalNum">0,0000 %</b></div></div>
+    <div class="hudRight">
+      <button class="roundBtn" id="btnStats"><span class="statIco"><i></i><i></i><i></i></span></button>
+      <button class="roundBtn" id="btnSound"><span class="ico ico-settings"></span></button>
+    </div>
+  </div>
+  <div id="skills"></div>
+  <div id="hudCol">
+    <div id="hudLeft">
+      <button id="lvl"><small></small><b id="lvlNum">1</b><em id="lvlDot" class="hidden"></em></button>
+      <div id="zone" class="off"></div>
+    </div>
+    <button id="questCard" class="hidden"></button>
+  </div>
+  <button class="roundBtn big" id="btnShop"><span class="ico ico-workshop"></span><kbd class="hk">Q</kbd><b id="shopBadge" class="hidden"></b></button>
+  <button class="roundBtn big" id="btnMap"><span class="ico ico-scroll"></span><kbd class="hk">M</kbd></button>
+  <button id="quest" class="hidden"></button>
+  <div id="ads"></div>
+  <div id="tags"></div>
+  <div id="camp" class="hidden"></div>
+  <div id="joy"><div class="base"><div class="knob"></div></div></div>
+  <div id="hint"><div class="hand"><span class="ico ico-hand"></span></div><span></span></div>
+  <div id="floaters"></div>
+  <div id="toast"></div>
+  <div id="sheet" class="hidden">
+    <div class="sheetHead"><div id="sheetTitle"></div><button id="sheetClose">×</button></div>
+    <div id="sheetBody"></div>
+  </div>
+  <div id="dialog" class="hidden">
+    <div class="winCard"><div class="dIcon"></div><div class="dTitle"></div><div class="dText"></div><div class="dBtns"></div></div>
+  </div>
+  <div id="win" class="hidden">
+    <div class="winCard">
+      <div class="big"><span class="ico ico-celebrate"></span></div>
+      <div class="wt"></div>
+      <div class="wd"></div>
+      <div class="stats" id="winStats"></div>
+      <button class="btn" id="winOk"></button>
+    </div>
+  </div>
+</body>
+</html>

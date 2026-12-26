@@ -314,6 +314,73 @@
         "assets/covers/paperio2-heroes.png",
         "assets/covers/paperio2-skins.png"
       ]
+    },
+    {
+      "id": "chop-a-million-bamboo",
+      "title": "砍下一百万根竹子",
+      "subtitle": "Chop a Million Bamboo! · 砍竹卖钱升级中",
+      "description": "挥刀收割竹子、背回卖点换金币，买更强的工具解锁 12 片竹林；雇佣帮手、点亮天赋，目标是砍下整整一百万根竹子！原版 3D 完整接入、全中文、无广告。",
+      "longDescription": "《砍下一百万根竹子！》（Chop a Million Bamboo!，Platonov Developer 开发、Poki 发行）是一款轻松上头的 3D 放置砍竹经营游戏：你在小岛的竹林里四处奔走，靠近竹子就会自动挥刀收割，原木飞进背包，背满后送到卖竹管道卸货赚钱。从武士刀起步，一路买到野太刀、割草机、竹子卡车、联合收割机直至“龙”收割机，解锁 12 片风景各异的竹林区域；路边垫子上睡着的帮手可以唤醒雇佣，砍竹手与搬运工会替你持续工作，天赋技能（疾风、神速、磁吸等）让收割效率翻倍，任务系统则一路发放金币奖励。岛上还藏有狸猫、仙鹤、狐狸、鲤鱼、樱花等秘密等你停下脚步发现。累计砍下 100 万根竹子即可通关——顶部进度条会实时显示你的百分比。本条目为 Poki 发行原版的完整离线接入版（非仿写）：完整保留原版 Three.js 3D 渲染、竹林生成与收割、工具与背包系统、帮手 AI、天赋任务、离线收益、57 个音效与背景音乐；界面自带简体中文（详情页默认中文运行），并做了去广告适配：技能冷却、疾风加速与离线双倍收益点击广告按钮直接生效，不播放广告、不联网。原版的最多 4 人联机合作需要实时联网，离线版已关闭该功能，单人全部玩法不受影响。",
+      "category": "经营 / 模拟",
+      "tags": [
+        "Chop a Million Bamboo",
+        "竹子",
+        "砍竹",
+        "模拟经营",
+        "放置",
+        "升级",
+        "3D",
+        "中文",
+        "离线"
+      ],
+      "cover": "assets/covers/chop-a-million-bamboo-cover.png",
+      "hero": "assets/covers/chop-a-million-bamboo-hero.png",
+      "url": "games/chop-a-million-bamboo/index.html?lang=zh",
+      "featured": false,
+      "status": "playable",
+      "statusLabel": "原版接入",
+      "accent": "#4f9a3e",
+      "highlight": "Poki 原版离线接入 · 砍竹升级经营 · 全中文 · 无广告",
+      "players": "单人",
+      "engine": "Three.js",
+      "models": "原版 3D 场景",
+      "added": "2026-12-26",
+      "version": "1.0",
+      "controls": [
+        {
+          "label": "移动",
+          "desktop": "WASD / 方向键",
+          "mobile": "按住拖动的虚拟摇杆"
+        },
+        {
+          "label": "砍竹 / 卖竹",
+          "desktop": "走近竹子自动收割，背包满后走到卖点管道卸货",
+          "mobile": "摇杆走近竹子自动收割，走到卖点卸货"
+        },
+        {
+          "label": "工坊 / 地图 / 背包",
+          "desktop": "Q 工坊 · M 地图 · I 或 B 背包",
+          "mobile": "点右下角工坊 / 地图按钮"
+        },
+        {
+          "label": "交互 / 技能 / 设置",
+          "desktop": "E 或空格交互；数字键 1–9 技能；Esc 设置",
+          "mobile": "点交互按钮；点技能按钮；点右上角齿轮"
+        }
+      ],
+      "features": [
+        "Poki 原版完整接入：Three.js 3D 竹林、原版收割与背包系统、原版音效与音乐，非仿写版本",
+        "轻松经营循环：砍竹—卖钱—买工具升级—解锁新竹林，目标累计砍下 100 万根竹子",
+        "6 档工具链从武士刀一路升级到“龙”收割机，12 片竹林各有解锁条件与奖励",
+        "帮手系统：唤醒雇佣砍竹手与搬运工，帮手自动工作并可升级，离线也产生收益",
+        "天赋技能与任务系统：速度/容量/磁吸等技能点亮后用快捷键释放，任务一路发金币",
+        "全中文界面且无广告：技能冷却、疾风加速、离线双倍收益点击直接生效；进度自动存浏览器本地"
+      ],
+      "screenshots": [
+        "assets/covers/chop-a-million-bamboo-gameplay.png",
+        "assets/covers/chop-a-million-bamboo-workshop.png",
+        "assets/covers/chop-a-million-bamboo-map.png"
+      ]
     }
   ]
 }
